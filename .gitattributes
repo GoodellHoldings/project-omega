@@ -1,0 +1,74 @@
+# Project Omega
+# Goodell Integrated Systems
+# Repository file handling standards
+
+* text=auto
+
+# Documentation
+
+*.md text eol=lf
+*.txt text eol=lf
+*.rst text eol=lf
+
+# Home Assistant and configuration
+
+*.yaml text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+*.xml text eol=lf
+*.toml text eol=lf
+*.ini text eol=lf
+
+# Software development
+
+*.py text eol=lf
+*.js text eol=lf
+*.ts text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.sh text eol=lf
+*.cpp text eol=lf
+*.c text eol=lf
+*.h text eol=lf
+
+# Windows utilities
+
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ahk text eol=crlf
+
+# Repository configuration
+
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+# Images
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.svg text eol=lf
+
+# Documents and archives
+
+*.pdf binary
+*.zip binary
+*.7z binary
+
+# Audio and video
+
+*.mp3 binary
+*.wav binary
+*.mp4 binary
+*.webm binary
+*.mov binary
+
+# Hardware and firmware
+
+*.bin binary
+*.stl binary
+*.3mf binary

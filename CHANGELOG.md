@@ -354,3 +354,45 @@ Copyright © 2026 Goodell Holdings LLC
 **Live long and automate.** 🖖
 
 </div>
+
+
+<!-- OMEGA-REGISTRATION-OPS-001 -->
+---
+
+## 0.1.0-alpha.1 — OPSMAIN integration
+
+**December 26, 2026**
+
+Development status: Prototype
+
+### Added
+
+- OMG-OPS-001 Primary Operations Console.
+- Ten interconnected dashboard views.
+- Centralized residential monitoring and control.
+- Environmental monitoring interfaces.
+- Security and perimeter monitoring.
+- Household system monitoring.
+- Entertainment and media controls.
+- Engineering and diagnostic interfaces.
+- Audio zone management.
+- Sanitized entity configuration checklist.
+- Individual component documentation.
+- Centralized component registry.
+- Component-specific contributor recognition.
+
+### Development notes
+
+Derived from the existing LCARS Titan 4.7 development
+environment.
+
+The repository version uses example entity identifiers.
+Live deployment validation remains pending.
+
+### Attribution
+
+Original developer — Gregory Goodell (@eurowabbit).
+
+[Component documentation](docs/components/OMG-OPS-001.md)
+
+[Source code](dashboards/opsmain/opsmain.yaml)

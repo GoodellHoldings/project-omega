@@ -338,3 +338,34 @@ A Goodell Holdings LLC Initiative
 **Live long and automate.** 🖖
 
 </div>
+
+
+<!-- OMEGA-REGISTRATION-OPS-001 -->
+---
+
+## Component contribution records
+
+### OMG-OPS-001 — Primary Operations Console
+
+| Contributor | Role | Contribution | Introduced |
+|---|---|---|---|
+| [Gregory Goodell](https://github.com/eurowabbit) | Original developer | System concept, interface design, development and integration | 0.1.0-alpha.1 |
+
+[Source code](dashboards/opsmain/opsmain.yaml) |
+[Component documentation](docs/components/OMG-OPS-001.md)
+
+Future contributors should be recorded in this registry,
+the corresponding component documentation and the
+relevant source file.
+
+Contributions may include programming, hardware development,
+testing, accessibility evaluation, documentation, design,
+troubleshooting and technical research.
+
+Contributor preferences regarding public identification
+must be respected.
+
+Historical contributions should remain documented when
+components are modified, superseded or retired.
+
+> If you helped build it, you deserve to be recognized for it.

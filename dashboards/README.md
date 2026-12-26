@@ -36,3 +36,45 @@ Licensing terms for future releases may change without notice.
 [Licensing](../LICENSING.md)
 
 Goodell Holdings LLC | Chico, California
+
+<!-- OMEGA-REGISTRATION-OPS-001 -->
+---
+
+## Dashboard directory
+
+Project Omega dashboards provide centralized monitoring,
+control and interaction across supported environments.
+
+### Registered dashboards
+
+| Component ID | Dashboard | Version | Status |
+|---|---|---|---|
+| OMG-OPS-001 | [OPSMAIN](opsmain/README.md) | 0.1.0-alpha.1 | Prototype |
+
+### Console designations
+
+| Designation | Intended purpose |
+|---|---|
+| OPSMAIN | Primary desktop operations console |
+| OPS01 | First wall-mounted operations console |
+| OPS02 | Living room operations console |
+| OPS03 | Kitchen operations console |
+| OPS04 | Secondary bedroom operations console |
+| OPS05 | Garage operations console |
+
+Console designations represent deployment locations
+and interface roles. Component identifiers represent
+independently maintained software components.
+
+Planned consoles are registered as software components
+when development begins.
+
+### Shared interface resources
+
+[Shared dashboard resources](shared/README.md)
+
+### Related documentation
+
+[Component registry](../docs/components/README.md) |
+[Development roadmap](../ROADMAP.md) |
+[Project history](../docs/history/README.md)
