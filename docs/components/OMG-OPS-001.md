@@ -52,3 +52,17 @@ Record future contributions here, in the YAML header and in [CONTRIBUTORS.md](..
 ## Licensing
 
 Under review. Terms for future versions may change without notice. See [LICENSING.md](../../LICENSING.md). Third-party components retain their own terms.
+
+<!-- omega-metadata -->
+## Registry details
+
+0.1.0-alpha.1 / Prototype / Under review
+
+Component dependencies - None registered
+
+[Source](../../dashboards/opsmain/opsmain.yaml) / [Licensing](../../LICENSING.md)
+
+### Contributor record
+
+- Gregory Goodell (@eurowabbit) - original design and development
+<!-- /omega-metadata -->

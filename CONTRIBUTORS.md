@@ -369,3 +369,15 @@ Historical contributions should remain documented when
 components are modified, superseded or retired.
 
 > If you helped build it, you deserve to be recognized for it.
+
+<!-- omega-contributors -->
+## Component credits by ID
+
+### [OMG-OPS-001](docs/components/OMG-OPS-001.md) - Primary Operations Console
+
+- Gregory Goodell (@eurowabbit) - original design and development
+
+### [OMG-UTL-001](docs/components/OMG-UTL-001.md) - Component Registration Utility
+
+- Gregory Goodell (@eurowabbit) - project direction and requirements
+<!-- /omega-contributors -->

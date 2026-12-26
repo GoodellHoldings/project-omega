@@ -1,0 +1,33 @@
+{
+    "schema":  1,
+    "components":  [
+                       {
+                           "id":  "OMG-OPS-001",
+                           "name":  "Primary Operations Console",
+                           "version":  "0.1.0-alpha.1",
+                           "status":  "Prototype",
+                           "license":  "Under review",
+                           "source":  "dashboards/opsmain/opsmain.yaml",
+                           "dependencies":  [
+
+                                            ],
+                           "credits":  [
+                                           "Gregory Goodell (@eurowabbit) - original design and development"
+                                       ]
+                       },
+                       {
+                           "id":  "OMG-UTL-001",
+                           "name":  "Component Registration Utility",
+                           "version":  "0.1.0-alpha.1",
+                           "status":  "Prototype",
+                           "license":  "Under review",
+                           "source":  "tools/component-manager/Manage.ps1",
+                           "dependencies":  [
+
+                                            ],
+                           "credits":  [
+                                           "Gregory Goodell (@eurowabbit) - project direction and requirements"
+                                       ]
+                       }
+                   ]
+}

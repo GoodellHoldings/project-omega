@@ -46,17 +46,14 @@ The Project Omega component registry provides a permanent
 record of individually maintained software, hardware,
 interfaces and supporting resources.
 
+<!-- omega-registry -->
 ### Registered components
 
-| Component ID | Component | Version | Status | Licensing |
-|---|---|---|---|---|
-| [OMG-OPS-001](OMG-OPS-001.md) | Primary Operations Console | 0.1.0-alpha.1 | Prototype | Under review |
-
-### Component resources
-
-| Component ID | Source | Documentation | Credits |
-|---|---|---|---|
-| OMG-OPS-001 | [YAML](../../dashboards/opsmain/opsmain.yaml) | [Technical reference](OMG-OPS-001.md) | [Contributors](../../CONTRIBUTORS.md) |
+| ID | Component | Version | Status | License | Resources |
+|---|---|---|---|---|---|
+| [OMG-OPS-001](OMG-OPS-001.md) | Primary Operations Console | 0.1.0-alpha.1 | Prototype | Under review | [Source](../../dashboards/opsmain/opsmain.yaml) / [Credits](../../CONTRIBUTORS.md) |
+| [OMG-UTL-001](OMG-UTL-001.md) | Component Registration Utility | 0.1.0-alpha.1 | Prototype | Under review | [Source](../../tools/component-manager/Manage.ps1) / [Credits](../../CONTRIBUTORS.md) |
+<!-- /omega-registry -->
 
 ### Component classification
 

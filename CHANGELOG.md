@@ -396,3 +396,5 @@ Original developer — Gregory Goodell (@eurowabbit).
 [Component documentation](docs/components/OMG-OPS-001.md)
 
 [Source code](dashboards/opsmain/opsmain.yaml)
+
+- 2026-12-26 - Initialize the component registry with OMG-OPS-001 and OMG-UTL-001
