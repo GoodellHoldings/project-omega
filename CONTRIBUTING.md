@@ -645,24 +645,142 @@ See [Licensing and Distribution Policy](LICENSING.md).
 
 ---
 
-# 17. Contributor Recognition
+# 17. Contributor Recognition and Attribution
 
-We believe contributors deserve appropriate recognition
-for their work.
+We believe individuals who contribute their time, knowledge,
+creativity and experience deserve meaningful and lasting
+recognition for their work.
 
-Potential recognition methods include:
+Contributor recognition is a fundamental development
+principle of Project Omega and Goodell Integrated Systems.
 
-- Contributor listings
+## 17.1 Project-Wide Recognition
+
+Accepted contributors will be eligible for recognition in
+the project's CONTRIBUTORS.md file.
+
+Recognition may include:
+
+- Preferred name
+- GitHub username
+- Personal or professional website
+- Contribution description
+- Associated components
+- Date of initial contribution
+- Additional relevant acknowledgments
+
+## 17.2 Source Code Attribution
+
+Contributors will receive appropriate recognition within
+the individual source files, scripts, configurations or
+modules to which they have contributed.
+
+Where the file format permits, standardized file headers
+will identify original developers and subsequent
+contributors.
+
+Attribution should describe the nature of each person's
+contribution wherever practical.
+
+Where inline attribution is technically impractical,
+an accompanying attribution document will be maintained.
+
+## 17.3 Component-Specific Documentation
+
+Each documented component will maintain a dedicated
+contributor recognition section identifying individuals
+who assisted in its development, testing, documentation
+or improvement.
+
+Someone who contributes to a particular component should
+be recognized alongside that component.
+
+## 17.4 Additional Recognition
+
+Contributors may also receive recognition through:
+
 - Release notes
-- Documentation credits
-- Hardware development acknowledgments
-- Community development updates
-- Tutorial and demonstration credits
+- Development journals
+- Project websites
+- Video demonstrations
+- Educational materials
+- Technical presentations
+- Hardware documentation
+- Community announcements
 
-Contributors may request attribution using their preferred
-name, username or another appropriate identifier.
+## 17.5 Non-Code Contributions
 
-Requests for anonymity will be respected where practical.
+Recognition is not limited to software development.
+
+We recognize the value of contributions involving:
+
+- Hardware design
+- Testing and validation
+- Accessibility recommendations
+- Documentation
+- Translation
+- Troubleshooting
+- Security research
+- Design concepts
+- Community support
+- Meaningful feature suggestions
+
+## 17.6 Preservation of Attribution
+
+Contributor recognition should be preserved throughout
+the development lifecycle, including applicable refactoring,
+repository migrations, component renaming and transitions
+into commercial products.
+
+Historical contributions should remain documented even
+when the original implementation is subsequently replaced.
+
+A contribution does not lose its historical significance
+simply because technology evolves.
+
+## 17.7 Commercial Product Recognition
+
+Where community contributions are incorporated into
+commercial GIS products, appropriate contributor recognition
+will be maintained in applicable product documentation
+and acknowledgments.
+
+Commercial development does not diminish the importance
+of community contributions.
+
+## 17.8 Contributor Privacy
+
+Contributors may choose how they wish to be identified.
+
+Available options include:
+
+- Full name
+- First name
+- GitHub username
+- Professional identity
+- Organization name
+- Anonymous contribution
+
+Personal information will not be intentionally published
+without appropriate permission.
+
+Applicable third-party attribution requirements will
+continue to be respected.
+
+## 17.9 Our Commitment
+
+Project Omega exists because individuals throughout the
+world chose to share their knowledge and experiences.
+
+We intend to remember those individuals as this project
+continues to grow.
+
+Whether someone contributes an entire subsystem or solves
+a single problem that makes someone else's life easier,
+their contribution matters.
+
+**If you helped build it, you deserve to be recognized
+for it.**
 
 ---
 
