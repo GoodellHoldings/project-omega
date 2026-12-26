@@ -344,6 +344,220 @@ Potential measures include:
 Specific pricing arrangements will be developed in accordance
 with applicable laws and contractual requirements.
 
+## 8.4 Authorized Retailers and Wholesale Distribution
+
+Goodell Integrated Systems intends to establish an
+authorized retailer and wholesale distribution program
+for eligible physical products and hardware bundles.
+
+The objective is to make GIS products readily available
+through local and regional businesses while maintaining
+customer choice and supporting independent retailers.
+
+Authorized retailers may receive:
+
+- Wholesale hardware pricing
+- Official retailer recognition
+- Product training and documentation
+- Technical support resources
+- Product availability information
+- Customer referrals
+- Access to authorized distribution programs
+
+GIS may establish manufacturer suggested retail prices
+(MSRP) for applicable products.
+
+Suggested retail prices are recommendations. Retailers
+remain responsible for independently determining their
+actual resale prices.
+
+GIS intends to maintain commercially reasonable wholesale
+pricing that permits participating retailers to earn a
+sustainable return on eligible products.
+
+Retailer authorization does not independently establish
+authorization to perform certified installation services.
+
+Installation partner and retailer agreements will be
+administered separately.
+
+Authorization to distribute physical products does not
+independently grant permission to sell freely distributed
+GIS software.
+
+Applicable commercial rights and responsibilities will
+be established through written agreements.
+
+## 8.5 Customer Purchasing Freedom and Fair Competition
+
+Goodell Integrated Systems supports fair competition
+and customer freedom of choice.
+
+Customers may:
+
+- Purchase products directly from GIS.
+- Purchase products from authorized retailers.
+- Independently source compatible hardware.
+- Utilize existing compatible equipment.
+- Select independent installation professionals.
+- Select authorized GIS installation partners.
+- Perform their own installation and configuration.
+- Combine purchasing and installation methods.
+
+Authorized retailer and installation partner status
+does not inherently guarantee:
+
+- Exclusive geographical territories
+- Protected profit margins
+- Minimum sales volumes
+- Guaranteed customer referrals
+- Freedom from competition
+
+GIS will not intentionally restrict customer purchasing
+options for the purpose of protecting retailer,
+installation partner or GIS profit margins.
+
+Customers independently sourcing compatible equipment
+will retain access to applicable free software,
+documentation and community resources.
+
+Hardware-specific warranties and support responsibilities
+may differ according to the original manufacturer,
+supplier and applicable agreements.
+
+Authorized partners are expected to compete through
+quality, reliability, professionalism, convenience
+and the value of their products and services.
+
+Where practical, GIS will help customers identify
+cost-effective solutions, including solutions involving
+existing equipment or independently sourced products.
+
+**The customer's best interests take priority over the
+preservation of any individual sales channel, including
+our own.**
+
+## 8.6 Customers Over Profit and Software Pricing
+
+**Customers over profit. Always.**
+
+Goodell Integrated Systems is committed to making its
+software, updates and functionality available free of
+charge.
+
+A purchase or subscription will only be introduced for
+a GIS software product, feature or service when providing
+it creates substantial costs that cannot reasonably be
+absorbed by the company.
+
+Such charges will be structured around recovering those
+costs and maintaining the continued availability of the
+affected product, feature or service.
+
+Potential cost-bearing services include:
+
+- External AI processing
+- Off-site data storage
+- Cellular connectivity
+- Professional monitoring
+- Third-party subscription services
+- Dedicated hosted infrastructure
+- Substantial third-party licensing expenses
+
+The existence of operating expenses alone does not
+automatically justify a customer subscription.
+
+GIS intends to provide the following without separate
+software charges wherever they operate independently
+of substantial externally funded services:
+
+- Core automation functionality
+- Local device control
+- Local dashboards
+- Factory themes
+- Local data processing
+- Self-hosted functionality
+- Local security controls
+- Software maintenance updates
+- Security updates
+- Recovery and restoration functionality
+
+GIS may generate revenue through:
+
+- Physical hardware
+- Manufacturing and assembly
+- Hardware distribution
+- System design and consultation
+- Professional installation
+- Custom programming
+- Configuration services
+- Training
+- Optional managed maintenance
+- Replacement parts and upgrades
+- Professional technical support
+
+Charges for professional labor and physical products
+must be distinguishable from charges for software
+and externally funded services.
+
+Authorized commercial partners will be expected to
+respect this pricing philosophy through their applicable
+written agreements.
+
+### 8.6.1 Subscription Cancellation
+
+Customers should retain the ability to operate their
+independent local systems following cancellation of
+optional subscription services.
+
+Cancellation should affect only the specific services
+dependent upon the associated funding or infrastructure.
+
+Existing independent local functionality should remain
+available without additional activation fees.
+
+### 8.6.2 Customer Protection
+
+GIS opposes commercial practices involving:
+
+- Artificial software limitations
+- Unnecessary mandatory subscriptions
+- Unauthorized software activation fees
+- Mandatory donations for free software access
+- Misrepresentation of optional services as mandatory
+- Artificial restrictions on compatible hardware
+- Unnecessary dependence on proprietary infrastructure
+- Deliberate interference with independent repair
+- Charging to restore previously included local features
+
+### 8.6.3 Third-Party Services
+
+Third-party products and services remain subject to
+their respective pricing, licensing and availability.
+
+GIS will endeavor to disclose applicable third-party
+costs before customers commit to dependent products
+or services.
+
+Where practical, customers should be offered locally
+operated or independently hosted alternatives.
+
+### 8.6.4 Long-Term Commitment
+
+GIS intends to design products and services that remain
+useful throughout their practical service life.
+
+Where technically and legally possible, customers should
+retain the ability to operate, maintain, repair and
+modify their systems independently of the continued
+operation of Goodell Integrated Systems.
+
+Financial sustainability and customer protection are
+complementary objectives.
+
+**Profit should be the result of taking care of
+customers, not taking advantage of them.**
+
 ---
 
 # 9. Commercial Use and Redistribution

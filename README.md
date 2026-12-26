@@ -31,6 +31,21 @@ Project Omega serves as the experimental development platform for technologies t
 
 The project emphasizes practical experimentation, real-world testing, customer ownership, privacy and community collaboration.
 
+## Start here
+
+Two prototypes are registered for **0.1.0-alpha.1**. Public release is pending.
+The [license index](LICENSE.md) lists proposed terms. The drafts grant no permissions.
+
+| Component | What it does | Where to start |
+|---|---|---|
+| OMG-OPS-001 | Brings household controls, weather, media and diagnostics into ten dashboard views. | [Console guide](docs/components/OMG-OPS-001.md) · [Entity checklist](dashboards/opsmain/entities.md) |
+| OMG-UTL-001 | Keeps component IDs, dependencies and generated credits consistent. | [PowerShell utility guide](tools/component-manager/README.md) |
+
+**Testing OPSMAIN** — Use an isolated Home Assistant test instance with simulated devices.
+Install [Button Card](https://github.com/custom-cards/button-card) and [Layout Card](https://github.com/thomasloven/lovelace-layout-card), which includes Grid Layout.
+Create a separate dashboard at `omega-ops` and keep the templates and views together in the raw configuration editor.
+Example entity names do not disable Assist or service calls. Diagnostics can show live data.
+
 ## Project Origins
 
 Project Omega traces its origins back to 2019, when a Raspberry Pi 4B, four Samsung SmartThings door sensors, an Amazon Echo and a handful of smart light bulbs became the foundation of a personal home automation project.
@@ -44,6 +59,8 @@ The project has grown considerably.
 **From π to Ω.**
 
 ## Mission
+
+**Customers over profit. Always.**
 
 To develop intelligent, accessible and adaptable automation systems that empower individuals to maintain control of their technology, property and personal information.
 
@@ -243,25 +260,10 @@ Project Omega is intended to remain an ongoing experimental development initiati
 
 ## Repository Structure
 
-The following represents the planned repository structure.
-
-    project-omega/
-    ├── dashboards/
-    ├── automations/
-    ├── blueprints/
-    ├── integrations/
-    ├── hardware/
-    ├── voice/
-    ├── accessibility/
-    ├── documentation/
-    ├── assets/
-    ├── README.md
-    ├── ROADMAP.md
-    ├── CHANGELOG.md
-    ├── CONTRIBUTING.md
-    ├── LICENSING.md
-    ├── SECURITY.md
-    └── .gitignore
+- [OPSMAIN dashboard](dashboards/opsmain/opsmain.yaml) and [component registry](docs/components/registry.json)
+- [Project history](docs/history/README.md), [changelog](CHANGELOG.md) and [roadmap](ROADMAP.md)
+- [Contribution guidelines](CONTRIBUTING.md), [contributors](CONTRIBUTORS.md) and [security policy](SECURITY.md)
+- [Licensing policy](LICENSING.md), [license directory](licenses/README.md) and [third-party notices](NOTICE.md)
 
 ## Documentation and Community
 
@@ -271,6 +273,7 @@ Development progress is documented through the Home Assistant community.
 - [An Unexpected Possibility](https://community.home-assistant.io/t/1041249/3)
 - [The Philosophy Behind GIS](https://community.home-assistant.io/t/1041249/4)
 - [Development Log 001 — Bringing OPS01 Online](https://community.home-assistant.io/t/1041249/5)
+- [Development Log 002 — Giving an Old Weather Station a Second Life](https://community.home-assistant.io/t/1041249/6)
 
 Additional documentation, video demonstrations and configuration examples will be published as development progresses.
 
@@ -303,7 +306,7 @@ Previously granted rights remain governed by the license terms applicable to the
 
 Unless otherwise expressly licensed, all rights are reserved to the respective copyright holders.
 
-Commercial use of restricted components requires prior written authorization.
+Check the [license index](LICENSE.md) for each component’s current status before using or distributing it.
 
 Nothing in this notice restricts rights expressly granted under an applicable open-source license.
 

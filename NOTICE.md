@@ -290,6 +290,52 @@ The preliminary acknowledgments in this document do not
 replace required license texts or constitute a completed
 software dependency audit.
 
+## 9.1 Primary Operations Console — OMG-OPS-001
+
+Component version: 0.1.0-alpha.1
+
+The following third-party frontend resources have been
+identified in the Primary Operations Console configuration.
+
+| Component | Developer | License | Distribution |
+|---|---|---|---|
+| [Button Card](https://github.com/custom-cards/button-card) | Alexandre Garcia and contributors | MIT | External |
+| [Layout Card](https://github.com/thomasloven/lovelace-layout-card) | Thomas Loven and contributors | MIT | External |
+| Grid Layout | Thomas Loven and contributors | MIT | Included with Layout Card |
+
+### Optional themes and design acknowledgments
+
+| Component | Developer | License | Distribution |
+|---|---|---|---|
+| [HA LCARS](https://github.com/th3jesta/ha-lcars) | Jesse Wisener and contributors | MIT | External |
+
+HA LCARS was installed in the original development
+environment. The current OPSMAIN dashboard configuration
+does not explicitly require this theme.
+
+### Installation and distribution
+
+Third-party frontend resources are intended to be installed
+independently through Home Assistant Marketplace, HACS or
+the respective developer's installation instructions.
+
+Project Omega does not claim ownership of these resources.
+
+Applicable copyright notices and license terms must be
+preserved whenever third-party materials are redistributed.
+
+### Verification status
+
+- Frontend configuration references reviewed.
+- Upstream repository licenses identified.
+- Exact installed versions pending verification.
+- No third-party frontend packages bundled in the
+  reviewed OPSMAIN component archive.
+- Modifications to upstream packages not independently verified.
+
+This inventory will be updated as component dependencies
+and distribution methods change.
+
 ---
 
 # 10. Community Contributions

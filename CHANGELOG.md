@@ -57,7 +57,7 @@ and Semantic Versioning.
 | Primary platform | Home Assistant |
 | Development environment | OMEGA-001 |
 
-### Added
+### Added in the residential prototype
 
 - LCARS-inspired Command & Control interface.
 - Centralized Operations dashboard.
@@ -126,6 +126,60 @@ and do not necessarily represent software defects.
 
 ---
 
+<!-- OMEGA-REGISTRATION-OPS-001 -->
+---
+
+### OPSMAIN integration (0.1.0-alpha.1)
+
+**December 26, 2026**
+
+Development status: Prototype
+
+#### Added
+
+- OMG-OPS-001 Primary Operations Console.
+- Ten interconnected dashboard views.
+- Centralized residential monitoring and control.
+- Environmental monitoring interfaces.
+- Security and perimeter monitoring.
+- Household system monitoring.
+- Entertainment and media controls.
+- Engineering and diagnostic interfaces.
+- Audio zone management.
+- Sanitized entity configuration checklist.
+- Individual component documentation.
+- Centralized component registry.
+- Component-specific contributor recognition.
+
+#### Development notes
+
+Derived from the existing LCARS Titan 4.7 development
+environment.
+
+The repository version uses example entity identifiers.
+Live deployment validation remains pending.
+
+#### Attribution
+
+Original developer — Gregory Goodell (@eurowabbit).
+
+[Component documentation](docs/components/OMG-OPS-001.md)
+
+[Source code](dashboards/opsmain/opsmain.yaml)
+
+### Component Registration Utility (0.1.0-alpha.1)
+
+- Registered [OMG-UTL-001](docs/components/OMG-UTL-001.md) alongside OPSMAIN.
+- Validated both component IDs, the dependency graph and generated records.
+
+### Licensing and distribution
+
+- Added the [license index](LICENSE.md) and [draft terms](licenses/README.md). Both components remain under review.
+- Documented external dashboard dependencies and optional theme attribution.
+- Added customer purchasing, pricing and contributor recognition policies.
+
+---
+
 # Historical Development Milestones
 
 The following milestones predate formal repository version tracking.
@@ -170,6 +224,7 @@ Dates are approximate where historical records are unavailable.
 
 - [Home Assistant Development Journal](https://community.home-assistant.io/t/1041249/1)
 - [Development Log 001 — Bringing OPS01 Online](https://community.home-assistant.io/t/1041249/5)
+- [Development Log 002 — Giving an Old Weather Station a Second Life](https://community.home-assistant.io/t/1041249/6)
 
 ---
 
@@ -355,46 +410,6 @@ Copyright © 2026 Goodell Holdings LLC
 
 </div>
 
-
-<!-- OMEGA-REGISTRATION-OPS-001 -->
----
-
-## 0.1.0-alpha.1 — OPSMAIN integration
-
-**December 26, 2026**
-
-Development status: Prototype
-
-### Added
-
-- OMG-OPS-001 Primary Operations Console.
-- Ten interconnected dashboard views.
-- Centralized residential monitoring and control.
-- Environmental monitoring interfaces.
-- Security and perimeter monitoring.
-- Household system monitoring.
-- Entertainment and media controls.
-- Engineering and diagnostic interfaces.
-- Audio zone management.
-- Sanitized entity configuration checklist.
-- Individual component documentation.
-- Centralized component registry.
-- Component-specific contributor recognition.
-
-### Development notes
-
-Derived from the existing LCARS Titan 4.7 development
-environment.
-
-The repository version uses example entity identifiers.
-Live deployment validation remains pending.
-
-### Attribution
-
-Original developer — Gregory Goodell (@eurowabbit).
-
-[Component documentation](docs/components/OMG-OPS-001.md)
-
-[Source code](dashboards/opsmain/opsmain.yaml)
+## Component registry history
 
 - 2026-12-26 - Initialize the component registry with OMG-OPS-001 and OMG-UTL-001
