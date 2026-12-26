@@ -1,0 +1,72 @@
+# Project Omega | Goodell Holdings LLC
+# Local installations and unreviewed exports
+/private/
+/local/
+/installations/
+/raw-exports/
+/config/
+*.local.yaml
+*.local.yml
+*.private.*
+
+# Home Assistant runtime and live configurations
+.storage/
+.cloud/
+.HA_VERSION
+.ha_run.lock
+.uuid
+deps/
+known_devices.yaml
+/configuration.yaml
+/automations.yaml
+/scripts.yaml
+/scenes.yaml
+/ui-lovelace.yaml
+/customize.yaml
+/www/
+/media/
+/ssl/
+home-assistant.log*
+
+# Credentials and private keys
+secrets.yaml*
+secrets.yml*
+.env
+.env.*
+!.env.example
+credentials.json
+client_secret*.json
+service-account*.json
+token.json
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# Databases, logs and backups
+*.db
+*.db-*
+*.sqlite*
+*.log
+*.log.*
+backup/
+backups/
+*.bak
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.7z
+
+# Local development tools
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+node_modules/
+.DS_Store
+Thumbs.db
+*.swp
+*~
