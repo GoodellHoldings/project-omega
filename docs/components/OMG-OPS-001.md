@@ -1,6 +1,6 @@
 # OMG-OPS-001 · Primary Operations Console
 
-**OPSMAIN · 0.1.0-alpha.1 · Prototype · Goodell Integrated Systems**
+**OPSMAIN · 0.1.0-alpha.2 · Prototype · Goodell Integrated Systems**
 
 [Dashboard source](../../dashboards/opsmain/opsmain.yaml) · [Entity checklist](../../dashboards/opsmain/entities.md)
 
@@ -53,10 +53,18 @@ Record future contributions here, in the YAML header and in [CONTRIBUTORS.md](..
 
 Under review. Terms for future versions may change without notice. See [LICENSING.md](../../LICENSING.md). Third-party components retain their own terms.
 
+## Titan 5.0.6 preview
+
+OPSMAIN retains ten views. The fixed dock includes seven sections and Assist. The lower-right corner leaves 46 extra CSS pixels for WallPanel settings. Audio is section 06 and Engineering is 07. Guest Bedroom labels are consistent.
+
+Install button-card and layout-card. Card-mod styles the diagnostics table. Kiosk Mode and WallPanel are optional for dedicated displays. Use /omega-ops/operations on an isolated test instance. Map the 59 example entities using the existing checklist. Diagnostics can show live data. A LOCKED label does not enforce authorization.
+
+Private baseline testing covered desktop navigation, typed Assist and the Fire HD 8 kiosk layout across the 5.0.x series. The sample configuration, voice, individual device commands and 10-inch layout still need verification.
+
 <!-- omega-metadata -->
 ## Registry details
 
-0.1.0-alpha.1 / Prototype / Under review
+0.1.0-alpha.2 / Prototype / Under review
 
 Component dependencies - None registered
 

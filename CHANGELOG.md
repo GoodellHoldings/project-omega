@@ -413,3 +413,7 @@ Copyright © 2026 Goodell Holdings LLC
 ## Component registry history
 
 - 2026-12-26 - Initialize the component registry with OMG-OPS-001 and OMG-UTL-001
+
+## 2026-12-27 - OMG-OPS-001 0.1.0-alpha.2
+
+Adapt Titan 5.0.6 for OPSMAIN. Update fixed navigation, Assist access, Audio Zones, Engineering diagnostics and WallPanel settings clearance. Retain ten views and example entities.

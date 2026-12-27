@@ -292,7 +292,7 @@ software dependency audit.
 
 ## 9.1 Primary Operations Console — OMG-OPS-001
 
-Component version: 0.1.0-alpha.1
+Component version: 0.1.0-alpha.2
 
 The following third-party frontend resources have been
 identified in the Primary Operations Console configuration.
@@ -335,6 +335,10 @@ preserved whenever third-party materials are redistributed.
 
 This inventory will be updated as component dependencies
 and distribution methods change.
+
+### Titan 5.0.6 frontend additions
+
+[card-mod](https://github.com/thomasloven/lovelace-card-mod) by Thomas Loven provides the Engineering table styling. [Kiosk Mode](https://github.com/NemesisRE/kiosk-mode) and WallPanel are optional display tools. Install separately. None are bundled in this dashboard.
 
 ---
 

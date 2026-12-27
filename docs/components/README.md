@@ -51,7 +51,7 @@ interfaces and supporting resources.
 
 | ID | Component | Version | Status | License | Resources |
 |---|---|---|---|---|---|
-| [OMG-OPS-001](OMG-OPS-001.md) | Primary Operations Console | 0.1.0-alpha.1 | Prototype | Under review | [Source](../../dashboards/opsmain/opsmain.yaml) / [Credits](../../CONTRIBUTORS.md) |
+| [OMG-OPS-001](OMG-OPS-001.md) | Primary Operations Console | 0.1.0-alpha.2 | Prototype | Under review | [Source](../../dashboards/opsmain/opsmain.yaml) / [Credits](../../CONTRIBUTORS.md) |
 | [OMG-UTL-001](OMG-UTL-001.md) | Component Registration Utility | 0.1.0-alpha.1 | Prototype | Under review | [Source](../../tools/component-manager/Manage.ps1) / [Credits](../../CONTRIBUTORS.md) |
 <!-- /omega-registry -->
 

@@ -1,9 +1,9 @@
 # <!-- omega-credits -->
-# OMG-OPS-001 | 0.1.0-alpha.1 | Prototype | Under review
+# OMG-OPS-001 | 0.1.0-alpha.2 | Prototype | Under review
 # Gregory Goodell (@eurowabbit) - original design and development
 # <!-- /omega-credits -->
 # Project Omega | OMG-OPS-001 | OPSMAIN | original prototype 0.1.0-alpha.1
-# Prototype derived from LCARS Titan 4.7
+# Prototype derived from LCARS Titan 5.0.6
 # Original developer - Gregory Goodell (@eurowabbit)
 # Contributors - add preferred name and contribution here and in both credit records.
 # Documentation - docs/components/OMG-OPS-001.md
@@ -32,7 +32,7 @@ button_card_templates:
         ]]]
     styles:
       card:
-        - height: 36px
+        - height: 46px
         - border: 1px solid currentColor
         - border-radius: 18px
         - padding: 0
@@ -97,7 +97,7 @@ button_card_templates:
               return '#132439';
             ]]]
       name:
-        - font-size: clamp(10px, 1vw, 15px)
+        - font-size: clamp(10px, 1.12vw, 15px)
         - font-weight: 900
     extra_styles: |
       ha-card { color: #a5c5ed; }
@@ -108,35 +108,54 @@ button_card_templates:
       }
       :host([data-ops-assist="open"]) ha-card { background: #829dcc !important; color: #040910; }
       :host([data-ops-assist="open"]) #name { font-size: 0 !important; }
-      :host([data-ops-assist="open"]) #name::after { content: "COMPUTER"; font-size: clamp(10px, 1vw, 15px); }
+      :host([data-ops-assist="open"]) #name::after { content: "COMPUTER"; font-size: clamp(10px, 1.12vw, 15px); }
       :host([data-ops-assist="listen"]) ha-card { background: #42e4f2 !important; color: #021b22; }
       :host([data-ops-assist="listen"]) #name { font-size: 0 !important; }
-      :host([data-ops-assist="listen"]) #name::after { content: "LISTENING"; font-size: clamp(10px, 1vw, 15px); }
+      :host([data-ops-assist="listen"]) #name::after { content: "LISTENING"; font-size: clamp(10px, 1.12vw, 15px); }
       :host([data-ops-assist="process"]) ha-card { background: #ffb53e !important; color: #1b0e00; }
       :host([data-ops-assist="process"]) #name { font-size: 0 !important; }
-      :host([data-ops-assist="process"]) #name::after { content: "PROCESSING"; font-size: clamp(10px, 1vw, 15px); }
+      :host([data-ops-assist="process"]) #name::after { content: "PROCESSING"; font-size: clamp(10px, 1.12vw, 15px); }
       :host([data-ops-assist="speak"]) ha-card { background: #8afa74 !important; color: #021b08; }
       :host([data-ops-assist="speak"]) #name { font-size: 0 !important; }
-      :host([data-ops-assist="speak"]) #name::after { content: "SPEAKING"; font-size: clamp(10px, 1vw, 15px); }
+      :host([data-ops-assist="speak"]) #name::after { content: "SPEAKING"; font-size: clamp(10px, 1.12vw, 15px); }
       :host([data-ops-assist="offline"]) ha-card { background: #b72b37 !important; color: white; }
       :host([data-ops-assist="offline"]) #name { font-size: 0 !important; }
-      :host([data-ops-assist="offline"]) #name::after { content: "OFFLINE"; font-size: clamp(10px, 1vw, 15px); }
+      :host([data-ops-assist="offline"]) #name::after { content: "OFFLINE"; font-size: clamp(10px, 1.12vw, 15px); }
       :host([data-ops-assist="muted"]) ha-card { background: #485468 !important; color: white; }
       :host([data-ops-assist="muted"]) #name { font-size: 0 !important; }
-      :host([data-ops-assist="muted"]) #name::after { content: "MUTED"; font-size: clamp(10px, 1vw, 15px); }
+      :host([data-ops-assist="muted"]) #name::after { content: "MUTED"; font-size: clamp(10px, 1.12vw, 15px); }
       @media screen {
         :host([data-ops-assist="process"]) ha-card { animation: computer_wait 2.6s ease-in-out infinite; }
       }
       @media (prefers-reduced-motion: reduce) { :host([data-ops-assist="process"]) ha-card { animation: none; } }
-      @media (max-width: 1100px) { ha-card { height: 30px !important; } }
-      @media (max-width: 799px), (max-width: 900px) and (orientation: portrait) { ha-card { height: 54px !important; } }
+      @media (max-width: 1100px) { ha-card { height: 46px !important; } }
+      @media (max-width: 799px), (max-width: 900px) and (orientation: portrait) { ha-card { height: 46px !important; } }
+  titan_nav:
+    show_icon: false
+    show_state: false
+    hold_action:
+      action: none
+    styles:
+      card:
+        - height: 46px
+        - border: none
+        - border-radius: 5px
+        - box-shadow: none
+        - padding: 0 1px
+        - box-sizing: border-box
+      name:
+        - font-size: clamp(12px, 1.35vw, 17px)
+        - font-weight: 900
+        - color: '#061121'
+  titan_current:
+    template: titan_nav
+    styles:
+      card:
+        - box-shadow: inset 0 -5px 0 #061121, inset 0 -8px 0 white
+      name:
+        - text-decoration: underline
+        - text-underline-offset: 3px
   lcars_dock:
-    custom_fields:
-      talk:
-        do_not_eval: true
-        card:
-          type: custom:button-card
-          template: lcars_assist
     show_icon: false
     show_name: false
     show_state: false
@@ -146,15 +165,10 @@ button_card_templates:
       action: none
     styles:
       grid:
-        - grid-template-areas: '"links talk"'
-        - grid-template-columns: minmax(0, 1fr) clamp(78px, 9vw, 144px)
-        - align-items: center
-        - column-gap: 4px
+        - grid-template-areas: '"links"'
+        - grid-template-columns: minmax(0, 1fr)
         - grid-template-rows: auto
       custom_fields:
-        talk:
-          - width: 100%
-          - min-width: 0
         links:
           - width: 100%
           - min-width: 0
@@ -172,39 +186,38 @@ button_card_templates:
               if (editor || !window.ResizeObserver || !host.shadowRoot) {
                 if (host._lcarsResize) host._lcarsResize.disconnect();
                 host._lcarsResize = null;
-                for (const key of ['space','width','left']) host.style.removeProperty('--dock-' + key);
+                host.shadowRoot?.querySelector('ha-card')?.style.removeProperty('--titan-x');
                 return 'relative';
               }
+              const measure = () => {
+                const bar = host.shadowRoot.querySelector('ha-card');
+                const box = host.getBoundingClientRect();
+                if (!bar || box.width <= 0 || box.left < 0 || box.left >= window.innerWidth) return;
+                bar.style.setProperty('--titan-x', Math.round(box.left) + 'px');
+              };
               if (!host._lcarsResize) {
-                const measure = () => {
-                  const box = host.getBoundingClientRect();
-                  const bar = host.shadowRoot.querySelector('ha-card');
-                  if (box.width > 0 && bar) {
-                    host.style.setProperty('--dock-width', box.width + 'px');
-                    host.style.setProperty('--dock-left', box.left + 'px');
-                    host.style.setProperty('--dock-space', Math.ceil(bar.getBoundingClientRect().height) + 'px');
-                  }
-                };
                 host._lcarsResize = new ResizeObserver(measure);
                 host._lcarsResize.observe(host);
-                requestAnimationFrame(() => {
-                  const bar = host.shadowRoot.querySelector('ha-card');
-                  if (bar) host._lcarsResize.observe(bar);
-                  measure();
-                });
               }
+              requestAnimationFrame(measure);
               return 'fixed';
             ]]]
-        - left: var(--dock-left, auto)
         - bottom: 0px
-        - width: var(--dock-width, 100%)
+        - left: var(--titan-x, 9px)
+        - right: calc(46px + max(9px, env(safe-area-inset-right, 0px)))
+        - width: auto
+        - min-width: 0
         - z-index: 5
     extra_styles: |
       :host {
         display: block;
         min-width: 0;
-        min-height: var(--dock-space, 0px);
+        min-height: calc(57px + env(safe-area-inset-bottom, 0px));
         overflow: visible;
+      }
+      ha-card[style*="position: relative"] { left: auto !important; right: auto !important; }
+      @media (max-width: 899px) {
+        :host { min-height: calc(115px + env(safe-area-inset-bottom, 0px)); }
       }
   echo_strip:
     template: detail_fit
@@ -810,23 +823,26 @@ button_card_templates:
       action: javascript
       javascript: |-
         [[[
-          const room = 'Spotify • ' + (entity.attributes.friendly_name || entity.entity_id);
-          const q = window.prompt('Save request for ' + room + ' — song, artist or playlist');
-          if (!q || !q.trim()) return;
-          const item = q.trim().slice(0,150);
-          const list = states['todo.example_music_requests'];
-          const ready = list && !['unavailable','unknown'].includes(list.state);
-          const post = ready
-            ? hass.callService('todo','add_item',{entity_id:'todo.example_music_requests',item:room+' — '+item})
-            : hass.callService('persistent_notification','create',{title:'Music request • '+room,message:item.replace(/[<>&*_`\[\]]/g,' ')});
-          post.then(()=>helpers.toast({message:ready ? 'Added to Music Requests' : 'Saved in Home Assistant notifications'}))
-              .catch(e=>window.alert('Request failed: '+e.message));
+          const id = entity?.entity_id;
+          if (!id) return window.alert('Speaker unavailable');
+          const group = {'media_player.example_everywhere_2':'Everywhere','media_player.example_common_areas':'Common Areas'}[id];
+          const room = group || entity.attributes.friendly_name || id;
+          const q = window.prompt('Spotify • ' + room + ' — song, artist or playlist')?.trim();
+          if (!q) return;
+          const target = id;
+          const item = q.replace(/^play\s+/i,'').replace(/\s+on spotify$/i,'').trim();
+          if (!item) return;
+          const command = 'Play ' + item + ' on Spotify';
+          hass.callService('media_player','play_media',{
+            entity_id: target, media_content_type: 'custom', media_content_id: command
+          }).then(() => helpers.toast({message:'Spotify request sent • ' + room}))
+            .catch(e => window.alert('Request failed: ' + e.message));
         ]]]
     hold_action:
       action: javascript
       javascript: |-
         [[[
-          const room = 'Amazon Music • ' + (entity.attributes.friendly_name || entity.entity_id);
+          const room = 'Spotify • ' + (entity.attributes.friendly_name || entity.entity_id);
           const q = window.prompt('Save request for ' + room + ' — song, artist or playlist');
           if (!q || !q.trim()) return;
           const item = q.trim().slice(0,150);
@@ -845,29 +861,28 @@ button_card_templates:
       action: more-info
     styles:
       card:
-        - height: 84px
-        - background: '#030b14'
-        - border-radius: 18px 4px
+        - height: 46px
+        - padding: 0 14px
+        - background: '#05101d'
+        - border-radius: 20px 4px
+        - border-left: |
+            [[[ return '12px solid ' + (entity?.state === 'playing' ? '#42e4f2' : entity?.state === 'paused' ? '#ffad65' : '#829dcc'); ]]]
       grid:
-        - grid-template-areas: '"n" "l"'
-        - grid-template-rows: 32px 1fr
+        - grid-template-areas: '"n l"'
+        - grid-template-columns: 1fr auto
       name:
-        - color: '#a6c5f2'
+        - justify-self: start
+        - color: '#b1caf4'
       label:
-        - white-space: normal
-        - font-size: 14px
+        - font-size: 12px
         - color: '#62e4f1'
-        - max-width: 95%
-        - overflow: hidden
     label: |-
       [[[
-        const s=entity?.state;
-        if (!s || ['unknown','unavailable'].includes(s)) return 'OFFLINE';
-        const a=entity.attributes;
-        const volume=a.is_volume_muted ? 'MUTED' : typeof a.volume_level==='number' ? Math.round(100*a.volume_level)+'%' : '';
-        const source=a.app_name || a.source;
-        const title=['playing','paused','buffering'].includes(s) ? [a.media_title,a.media_artist].filter(Boolean).join(' — ') : '';
-        return [s.toUpperCase(),volume,source,title].filter(Boolean).join('  ·  ');
+        const a = entity?.attributes || {};
+        const state = entity?.state;
+        if (!state || ['unavailable','unknown'].includes(state)) return 'OFFLINE';
+        const vol = a.is_volume_muted ? 'MUTED' : Number.isFinite(a.volume_level) ? Math.round(a.volume_level*100)+'%' : '';
+        return [state.toUpperCase(),vol].filter(Boolean).join('  /  ');
       ]]]
 views:
   - title: Command & Control
@@ -904,7 +919,7 @@ views:
         view_layout:
           grid-area: header
         entity: sensor.example_time
-        name: GOODELL // COMMAND & CONTROL
+        name: OMEGA // COMMAND & CONTROL
         show_icon: false
         show_state: true
         tap_action:
@@ -1281,7 +1296,7 @@ views:
                 card:
                   type: weather-forecast
                   entity: weather.example_pirateweather
-                  name: Local weather
+                  name: Demo
                   show_current: true
                   show_forecast: true
                   forecast_type: daily
@@ -1341,7 +1356,7 @@ views:
                 card:
                   type: sensor
                   entity: sensor.example_station_temperature
-                  name: LOCAL // 24 HOURS
+                  name: DEMO // 24 HOURS
                   graph: line
                   hours_to_show: 24
                   detail: 2
@@ -1713,169 +1728,80 @@ views:
               type: custom:layout-card
               layout_type: custom:grid-layout
               layout:
-                grid-template-columns: repeat(8, minmax(0, 1fr))
-                grid-gap: 5px
+                grid-template-columns: repeat(7, minmax(0, 1fr)) minmax(112px, 1.25fr)
+                grid-gap: 4px
                 margin: 0px
+                card_margin: 0px
                 mediaquery:
-                  '(max-width: 799px), (max-width: 900px) and (orientation: portrait)':
+                  '(max-width: 899px)':
                     grid-template-columns: repeat(4, minmax(0, 1fr))
               cards:
                 - type: custom:button-card
-                  template: ops_fit
-                  name: 01 // OPS
-                  show_icon: false
+                  template: titan_current
+                  name: OPS
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/operations
                   styles:
                     card:
-                      - height: 36px
                       - background: '#42e4f2'
-                      - border: none
-                      - border-radius: 22px 3px 3px 22px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - border-radius: 23px 5px 5px 23px
                 - type: custom:button-card
-                  template: ops_fit
-                  name: 02 // ENV
-                  show_icon: false
+                  template: titan_nav
+                  name: ENV
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/environment
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#75d2ae'
                 - type: custom:button-card
-                  template: ops_fit
-                  name: 03 // SEC
-                  show_icon: false
-                  entity: alarm_control_panel.example_alarmo
+                  template: titan_nav
+                  name: SEC
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/security
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
-                  state:
-                    - value: triggered
-                      styles:
-                        card:
-                          - background: '#ff301c'
-                    - value: pending
-                      styles:
-                        card:
-                          - background: '#ffae42'
+                      - background: '#ff9176'
                 - type: custom:button-card
-                  template: ops_fit
-                  name: 04 // SYS
-                  show_icon: false
+                  template: titan_nav
+                  name: SYS
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/systems
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#eeb773'
                 - type: custom:button-card
-                  template: ops_fit
-                  name: 05 // MEDIA
-                  show_icon: false
+                  template: titan_nav
+                  name: MEDIA
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/media
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#c0a1f7'
                 - type: custom:button-card
-                  template: ops_fit
-                  name: 06 // CAM
-                  show_icon: false
+                  template: titan_nav
+                  name: AUDIO
                   tap_action:
-                    action: none
-                  hold_action:
-                    action: none
+                    action: navigate
+                    navigation_path: /omega-ops/audio
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#202a3c'
-                      - border: '1px solid #394b68'
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#657691'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#7bceff'
                 - type: custom:button-card
-                  template: ops_fit
-                  name: 07 // MAP
-                  show_icon: false
-                  tap_action:
-                    action: none
-                  hold_action:
-                    action: none
-                  styles:
-                    card:
-                      - height: 36px
-                      - background: '#202a3c'
-                      - border: '1px solid #394b68'
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#657691'
-                      - font-size: 16px
-                      - font-weight: 900
-                - type: custom:button-card
-                  template: ops_fit
-                  name: '[[[ return hass.user.is_admin ? "08 // ENG" : "08 // LOCKED"; ]]]'
-                  show_icon: false
+                  template: titan_nav
+                  name: '[[[ return hass.user.is_admin ? "ENG" : "LOCKED"; ]]]'
                   tap_action:
                     action: '[[[ return hass.user.is_admin ? "navigate" : "none"; ]]]'
                     navigation_path: /omega-ops/engineering
                   styles:
                     card:
-                      - height: 36px
-                      - background: '[[[ return hass.user.is_admin ? "#829dcc" : "#626e85"; ]]]'
-                      - border: none
-                      - border-radius: 3px 22px 22px 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '[[[ return hass.user.is_admin ? "#95aee1" : "#91a0b4"; ]]]'
+                - type: custom:button-card
+                  template: lcars_assist
   - title: Environmental Systems
     path: environment
     subview: true
@@ -2100,7 +2026,7 @@ views:
                 card:
                   type: weather-forecast
                   entity: weather.example_pirateweather
-                  name: Local weather
+                  name: Demo
                   show_current: true
                   show_forecast: true
                   forecast_type: daily
@@ -2285,7 +2211,7 @@ views:
       - type: custom:button-card
         template: lcars_dock
         view_layout:
-          grid-area: footer
+          grid-area: auto / 1 / auto / -1
         custom_fields:
           links:
             do_not_eval: true
@@ -2293,169 +2219,80 @@ views:
               type: custom:layout-card
               layout_type: custom:grid-layout
               layout:
-                grid-template-columns: repeat(8, minmax(0, 1fr))
-                grid-gap: 5px
+                grid-template-columns: repeat(7, minmax(0, 1fr)) minmax(112px, 1.25fr)
+                grid-gap: 4px
                 margin: 0px
+                card_margin: 0px
                 mediaquery:
-                  '(max-width: 799px), (max-width: 900px) and (orientation: portrait)':
+                  '(max-width: 899px)':
                     grid-template-columns: repeat(4, minmax(0, 1fr))
               cards:
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 01 // OPS
-                  show_icon: false
+                  template: titan_nav
+                  name: OPS
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/operations
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 22px 3px 3px 22px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#42e4f2'
+                      - border-radius: 23px 5px 5px 23px
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 02 // ENV
-                  show_icon: false
+                  template: titan_current
+                  name: ENV
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/environment
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#42e4f2'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#75d2ae'
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 03 // SEC
-                  show_icon: false
-                  entity: alarm_control_panel.example_alarmo
+                  template: titan_nav
+                  name: SEC
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/security
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
-                  state:
-                    - value: triggered
-                      styles:
-                        card:
-                          - background: '#ff301c'
-                    - value: pending
-                      styles:
-                        card:
-                          - background: '#ffae42'
+                      - background: '#ff9176'
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 04 // SYS
-                  show_icon: false
+                  template: titan_nav
+                  name: SYS
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/systems
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#eeb773'
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 05 // MEDIA
-                  show_icon: false
+                  template: titan_nav
+                  name: MEDIA
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/media
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#c0a1f7'
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 06 // CAM
-                  show_icon: false
+                  template: titan_nav
+                  name: AUDIO
                   tap_action:
-                    action: none
-                  hold_action:
-                    action: none
+                    action: navigate
+                    navigation_path: /omega-ops/audio
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#202a3c'
-                      - border: '1px solid #394b68'
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#657691'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#7bceff'
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 07 // MAP
-                  show_icon: false
-                  tap_action:
-                    action: none
-                  hold_action:
-                    action: none
-                  styles:
-                    card:
-                      - height: 36px
-                      - background: '#202a3c'
-                      - border: '1px solid #394b68'
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#657691'
-                      - font-size: 16px
-                      - font-weight: 900
-                - type: custom:button-card
-                  template: detail_fit
-                  name: '[[[ return hass.user.is_admin ? "08 // ENG" : "08 // LOCKED"; ]]]'
-                  show_icon: false
+                  template: titan_nav
+                  name: '[[[ return hass.user.is_admin ? "ENG" : "LOCKED"; ]]]'
                   tap_action:
                     action: '[[[ return hass.user.is_admin ? "navigate" : "none"; ]]]'
                     navigation_path: /omega-ops/engineering
                   styles:
                     card:
-                      - height: 36px
-                      - background: '[[[ return hass.user.is_admin ? "#829dcc" : "#626e85"; ]]]'
-                      - border: none
-                      - border-radius: 3px 22px 22px 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '[[[ return hass.user.is_admin ? "#95aee1" : "#91a0b4"; ]]]'
+                - type: custom:button-card
+                  template: lcars_assist
   - title: Security
     path: security
     subview: true
@@ -2611,7 +2448,7 @@ views:
       - type: custom:button-card
         template: lcars_dock
         view_layout:
-          grid-area: footer
+          grid-area: auto / 1 / auto / -1
         custom_fields:
           links:
             do_not_eval: true
@@ -2619,169 +2456,80 @@ views:
               type: custom:layout-card
               layout_type: custom:grid-layout
               layout:
-                grid-template-columns: repeat(8, minmax(0, 1fr))
-                grid-gap: 5px
+                grid-template-columns: repeat(7, minmax(0, 1fr)) minmax(112px, 1.25fr)
+                grid-gap: 4px
                 margin: 0px
+                card_margin: 0px
                 mediaquery:
-                  '(max-width: 799px), (max-width: 900px) and (orientation: portrait)':
+                  '(max-width: 899px)':
                     grid-template-columns: repeat(4, minmax(0, 1fr))
               cards:
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 01 // OPS
-                  show_icon: false
+                  template: titan_nav
+                  name: OPS
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/operations
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 22px 3px 3px 22px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#42e4f2'
+                      - border-radius: 23px 5px 5px 23px
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 02 // ENV
-                  show_icon: false
+                  template: titan_nav
+                  name: ENV
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/environment
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#75d2ae'
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 03 // SEC
-                  show_icon: false
-                  entity: alarm_control_panel.example_alarmo
+                  template: titan_current
+                  name: SEC
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/security
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#42e4f2'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
-                  state:
-                    - value: triggered
-                      styles:
-                        card:
-                          - background: '#ff301c'
-                    - value: pending
-                      styles:
-                        card:
-                          - background: '#ffae42'
+                      - background: '#ff9176'
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 04 // SYS
-                  show_icon: false
+                  template: titan_nav
+                  name: SYS
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/systems
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#eeb773'
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 05 // MEDIA
-                  show_icon: false
+                  template: titan_nav
+                  name: MEDIA
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/media
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#c0a1f7'
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 06 // CAM
-                  show_icon: false
+                  template: titan_nav
+                  name: AUDIO
                   tap_action:
-                    action: none
-                  hold_action:
-                    action: none
+                    action: navigate
+                    navigation_path: /omega-ops/audio
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#202a3c'
-                      - border: '1px solid #394b68'
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#657691'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#7bceff'
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 07 // MAP
-                  show_icon: false
-                  tap_action:
-                    action: none
-                  hold_action:
-                    action: none
-                  styles:
-                    card:
-                      - height: 36px
-                      - background: '#202a3c'
-                      - border: '1px solid #394b68'
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#657691'
-                      - font-size: 16px
-                      - font-weight: 900
-                - type: custom:button-card
-                  template: detail_fit
-                  name: '[[[ return hass.user.is_admin ? "08 // ENG" : "08 // LOCKED"; ]]]'
-                  show_icon: false
+                  template: titan_nav
+                  name: '[[[ return hass.user.is_admin ? "ENG" : "LOCKED"; ]]]'
                   tap_action:
                     action: '[[[ return hass.user.is_admin ? "navigate" : "none"; ]]]'
                     navigation_path: /omega-ops/engineering
                   styles:
                     card:
-                      - height: 36px
-                      - background: '[[[ return hass.user.is_admin ? "#829dcc" : "#626e85"; ]]]'
-                      - border: none
-                      - border-radius: 3px 22px 22px 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '[[[ return hass.user.is_admin ? "#95aee1" : "#91a0b4"; ]]]'
+                - type: custom:button-card
+                  template: lcars_assist
   - title: Household Systems
     path: systems
     subview: true
@@ -2960,7 +2708,7 @@ views:
       - type: custom:button-card
         template: lcars_dock
         view_layout:
-          grid-area: footer
+          grid-area: auto / 1 / auto / -1
         custom_fields:
           links:
             do_not_eval: true
@@ -2968,169 +2716,80 @@ views:
               type: custom:layout-card
               layout_type: custom:grid-layout
               layout:
-                grid-template-columns: repeat(8, minmax(0, 1fr))
-                grid-gap: 5px
+                grid-template-columns: repeat(7, minmax(0, 1fr)) minmax(112px, 1.25fr)
+                grid-gap: 4px
                 margin: 0px
+                card_margin: 0px
                 mediaquery:
-                  '(max-width: 799px), (max-width: 900px) and (orientation: portrait)':
+                  '(max-width: 899px)':
                     grid-template-columns: repeat(4, minmax(0, 1fr))
               cards:
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 01 // OPS
-                  show_icon: false
+                  template: titan_nav
+                  name: OPS
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/operations
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 22px 3px 3px 22px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#42e4f2'
+                      - border-radius: 23px 5px 5px 23px
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 02 // ENV
-                  show_icon: false
+                  template: titan_nav
+                  name: ENV
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/environment
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#75d2ae'
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 03 // SEC
-                  show_icon: false
-                  entity: alarm_control_panel.example_alarmo
+                  template: titan_nav
+                  name: SEC
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/security
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
-                  state:
-                    - value: triggered
-                      styles:
-                        card:
-                          - background: '#ff301c'
-                    - value: pending
-                      styles:
-                        card:
-                          - background: '#ffae42'
+                      - background: '#ff9176'
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 04 // SYS
-                  show_icon: false
+                  template: titan_current
+                  name: SYS
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/systems
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#42e4f2'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#eeb773'
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 05 // MEDIA
-                  show_icon: false
+                  template: titan_nav
+                  name: MEDIA
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/media
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#c0a1f7'
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 06 // CAM
-                  show_icon: false
+                  template: titan_nav
+                  name: AUDIO
                   tap_action:
-                    action: none
-                  hold_action:
-                    action: none
+                    action: navigate
+                    navigation_path: /omega-ops/audio
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#202a3c'
-                      - border: '1px solid #394b68'
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#657691'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#7bceff'
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 07 // MAP
-                  show_icon: false
-                  tap_action:
-                    action: none
-                  hold_action:
-                    action: none
-                  styles:
-                    card:
-                      - height: 36px
-                      - background: '#202a3c'
-                      - border: '1px solid #394b68'
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#657691'
-                      - font-size: 16px
-                      - font-weight: 900
-                - type: custom:button-card
-                  template: detail_fit
-                  name: '[[[ return hass.user.is_admin ? "08 // ENG" : "08 // LOCKED"; ]]]'
-                  show_icon: false
+                  template: titan_nav
+                  name: '[[[ return hass.user.is_admin ? "ENG" : "LOCKED"; ]]]'
                   tap_action:
                     action: '[[[ return hass.user.is_admin ? "navigate" : "none"; ]]]'
                     navigation_path: /omega-ops/engineering
                   styles:
                     card:
-                      - height: 36px
-                      - background: '[[[ return hass.user.is_admin ? "#829dcc" : "#626e85"; ]]]'
-                      - border: none
-                      - border-radius: 3px 22px 22px 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '[[[ return hass.user.is_admin ? "#95aee1" : "#91a0b4"; ]]]'
+                - type: custom:button-card
+                  template: lcars_assist
   - title: Media Systems
     path: media
     subview: true
@@ -3172,7 +2831,7 @@ views:
             template:
               - titan_section
               - detail_fit
-            name: SAVE REQUEST // TAP SPOTIFY • HOLD AMAZON
+            name: SPOTIFY // TAP PLAY • HOLD SAVE
           - type: custom:layout-card
             layout_type: custom:grid-layout
             layout:
@@ -3294,7 +2953,7 @@ views:
             template:
               - titan_section
               - detail_fit
-            name: 02 // SECOND BEDROOM
+            name: GUEST BEDROOM
           - type: custom:button-card
             template:
               - tv_key
@@ -3565,169 +3224,80 @@ views:
               type: custom:layout-card
               layout_type: custom:grid-layout
               layout:
-                grid-template-columns: repeat(8, minmax(0, 1fr))
-                grid-gap: 5px
+                grid-template-columns: repeat(7, minmax(0, 1fr)) minmax(112px, 1.25fr)
+                grid-gap: 4px
                 margin: 0px
+                card_margin: 0px
                 mediaquery:
-                  '(max-width: 799px), (max-width: 900px) and (orientation: portrait)':
+                  '(max-width: 899px)':
                     grid-template-columns: repeat(4, minmax(0, 1fr))
               cards:
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 01 // OPS
-                  show_icon: false
+                  template: titan_nav
+                  name: OPS
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/operations
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 22px 3px 3px 22px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#42e4f2'
+                      - border-radius: 23px 5px 5px 23px
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 02 // ENV
-                  show_icon: false
+                  template: titan_nav
+                  name: ENV
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/environment
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#75d2ae'
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 03 // SEC
-                  show_icon: false
-                  entity: alarm_control_panel.example_alarmo
+                  template: titan_nav
+                  name: SEC
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/security
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
-                  state:
-                    - value: triggered
-                      styles:
-                        card:
-                          - background: '#ff301c'
-                    - value: pending
-                      styles:
-                        card:
-                          - background: '#ffae42'
+                      - background: '#ff9176'
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 04 // SYS
-                  show_icon: false
+                  template: titan_nav
+                  name: SYS
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/systems
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#eeb773'
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 05 // MEDIA
-                  show_icon: false
+                  template: titan_current
+                  name: MEDIA
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/media
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#42e4f2'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#c0a1f7'
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 06 // CAM
-                  show_icon: false
+                  template: titan_nav
+                  name: AUDIO
                   tap_action:
-                    action: none
-                  hold_action:
-                    action: none
+                    action: navigate
+                    navigation_path: /omega-ops/audio
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#202a3c'
-                      - border: '1px solid #394b68'
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#657691'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#7bceff'
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 07 // MAP
-                  show_icon: false
-                  tap_action:
-                    action: none
-                  hold_action:
-                    action: none
-                  styles:
-                    card:
-                      - height: 36px
-                      - background: '#202a3c'
-                      - border: '1px solid #394b68'
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#657691'
-                      - font-size: 16px
-                      - font-weight: 900
-                - type: custom:button-card
-                  template: detail_fit
-                  name: '[[[ return hass.user.is_admin ? "08 // ENG" : "08 // LOCKED"; ]]]'
-                  show_icon: false
+                  template: titan_nav
+                  name: '[[[ return hass.user.is_admin ? "ENG" : "LOCKED"; ]]]'
                   tap_action:
                     action: '[[[ return hass.user.is_admin ? "navigate" : "none"; ]]]'
                     navigation_path: /omega-ops/engineering
                   styles:
                     card:
-                      - height: 36px
-                      - background: '[[[ return hass.user.is_admin ? "#829dcc" : "#626e85"; ]]]'
-                      - border: none
-                      - border-radius: 3px 22px 22px 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '[[[ return hass.user.is_admin ? "#95aee1" : "#91a0b4"; ]]]'
+                - type: custom:button-card
+                  template: lcars_assist
   - title: Master Bedroom Roku
     path: roku-master
     subview: true
@@ -4231,169 +3801,80 @@ views:
               type: custom:layout-card
               layout_type: custom:grid-layout
               layout:
-                grid-template-columns: repeat(8, minmax(0, 1fr))
-                grid-gap: 5px
+                grid-template-columns: repeat(7, minmax(0, 1fr)) minmax(112px, 1.25fr)
+                grid-gap: 4px
                 margin: 0px
+                card_margin: 0px
                 mediaquery:
-                  '(max-width: 799px), (max-width: 900px) and (orientation: portrait)':
+                  '(max-width: 899px)':
                     grid-template-columns: repeat(4, minmax(0, 1fr))
               cards:
                 - type: custom:button-card
-                  template: remote_fit
-                  name: 01 // OPS
-                  show_icon: false
+                  template: titan_nav
+                  name: OPS
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/operations
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 22px 3px 3px 22px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#42e4f2'
+                      - border-radius: 23px 5px 5px 23px
                 - type: custom:button-card
-                  template: remote_fit
-                  name: 02 // ENV
-                  show_icon: false
+                  template: titan_nav
+                  name: ENV
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/environment
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#75d2ae'
                 - type: custom:button-card
-                  template: remote_fit
-                  name: 03 // SEC
-                  show_icon: false
-                  entity: alarm_control_panel.example_alarmo
+                  template: titan_nav
+                  name: SEC
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/security
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
-                  state:
-                    - value: triggered
-                      styles:
-                        card:
-                          - background: '#ff301c'
-                    - value: pending
-                      styles:
-                        card:
-                          - background: '#ffae42'
+                      - background: '#ff9176'
                 - type: custom:button-card
-                  template: remote_fit
-                  name: 04 // SYS
-                  show_icon: false
+                  template: titan_nav
+                  name: SYS
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/systems
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#eeb773'
                 - type: custom:button-card
-                  template: remote_fit
-                  name: 05 // MEDIA
-                  show_icon: false
+                  template: titan_current
+                  name: MEDIA
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/media
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#42e4f2'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#c0a1f7'
                 - type: custom:button-card
-                  template: remote_fit
-                  name: 06 // CAM
-                  show_icon: false
+                  template: titan_nav
+                  name: AUDIO
                   tap_action:
-                    action: none
-                  hold_action:
-                    action: none
+                    action: navigate
+                    navigation_path: /omega-ops/audio
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#202a3c'
-                      - border: '1px solid #394b68'
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#657691'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#7bceff'
                 - type: custom:button-card
-                  template: remote_fit
-                  name: 07 // MAP
-                  show_icon: false
-                  tap_action:
-                    action: none
-                  hold_action:
-                    action: none
-                  styles:
-                    card:
-                      - height: 36px
-                      - background: '#202a3c'
-                      - border: '1px solid #394b68'
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#657691'
-                      - font-size: 16px
-                      - font-weight: 900
-                - type: custom:button-card
-                  template: remote_fit
-                  name: '[[[ return hass.user.is_admin ? "08 // ENG" : "08 // LOCKED"; ]]]'
-                  show_icon: false
+                  template: titan_nav
+                  name: '[[[ return hass.user.is_admin ? "ENG" : "LOCKED"; ]]]'
                   tap_action:
                     action: '[[[ return hass.user.is_admin ? "navigate" : "none"; ]]]'
                     navigation_path: /omega-ops/engineering
                   styles:
                     card:
-                      - height: 36px
-                      - background: '[[[ return hass.user.is_admin ? "#829dcc" : "#626e85"; ]]]'
-                      - border: none
-                      - border-radius: 3px 22px 22px 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '[[[ return hass.user.is_admin ? "#95aee1" : "#91a0b4"; ]]]'
+                - type: custom:button-card
+                  template: lcars_assist
   - title: Living Room Roku
     path: roku-living
     subview: true
@@ -4897,169 +4378,80 @@ views:
               type: custom:layout-card
               layout_type: custom:grid-layout
               layout:
-                grid-template-columns: repeat(8, minmax(0, 1fr))
-                grid-gap: 5px
+                grid-template-columns: repeat(7, minmax(0, 1fr)) minmax(112px, 1.25fr)
+                grid-gap: 4px
                 margin: 0px
+                card_margin: 0px
                 mediaquery:
-                  '(max-width: 799px), (max-width: 900px) and (orientation: portrait)':
+                  '(max-width: 899px)':
                     grid-template-columns: repeat(4, minmax(0, 1fr))
               cards:
                 - type: custom:button-card
-                  template: remote_fit
-                  name: 01 // OPS
-                  show_icon: false
+                  template: titan_nav
+                  name: OPS
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/operations
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 22px 3px 3px 22px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#42e4f2'
+                      - border-radius: 23px 5px 5px 23px
                 - type: custom:button-card
-                  template: remote_fit
-                  name: 02 // ENV
-                  show_icon: false
+                  template: titan_nav
+                  name: ENV
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/environment
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#75d2ae'
                 - type: custom:button-card
-                  template: remote_fit
-                  name: 03 // SEC
-                  show_icon: false
-                  entity: alarm_control_panel.example_alarmo
+                  template: titan_nav
+                  name: SEC
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/security
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
-                  state:
-                    - value: triggered
-                      styles:
-                        card:
-                          - background: '#ff301c'
-                    - value: pending
-                      styles:
-                        card:
-                          - background: '#ffae42'
+                      - background: '#ff9176'
                 - type: custom:button-card
-                  template: remote_fit
-                  name: 04 // SYS
-                  show_icon: false
+                  template: titan_nav
+                  name: SYS
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/systems
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#eeb773'
                 - type: custom:button-card
-                  template: remote_fit
-                  name: 05 // MEDIA
-                  show_icon: false
+                  template: titan_current
+                  name: MEDIA
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/media
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#42e4f2'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#c0a1f7'
                 - type: custom:button-card
-                  template: remote_fit
-                  name: 06 // CAM
-                  show_icon: false
+                  template: titan_nav
+                  name: AUDIO
                   tap_action:
-                    action: none
-                  hold_action:
-                    action: none
+                    action: navigate
+                    navigation_path: /omega-ops/audio
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#202a3c'
-                      - border: '1px solid #394b68'
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#657691'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#7bceff'
                 - type: custom:button-card
-                  template: remote_fit
-                  name: 07 // MAP
-                  show_icon: false
-                  tap_action:
-                    action: none
-                  hold_action:
-                    action: none
-                  styles:
-                    card:
-                      - height: 36px
-                      - background: '#202a3c'
-                      - border: '1px solid #394b68'
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#657691'
-                      - font-size: 16px
-                      - font-weight: 900
-                - type: custom:button-card
-                  template: remote_fit
-                  name: '[[[ return hass.user.is_admin ? "08 // ENG" : "08 // LOCKED"; ]]]'
-                  show_icon: false
+                  template: titan_nav
+                  name: '[[[ return hass.user.is_admin ? "ENG" : "LOCKED"; ]]]'
                   tap_action:
                     action: '[[[ return hass.user.is_admin ? "navigate" : "none"; ]]]'
                     navigation_path: /omega-ops/engineering
                   styles:
                     card:
-                      - height: 36px
-                      - background: '[[[ return hass.user.is_admin ? "#829dcc" : "#626e85"; ]]]'
-                      - border: none
-                      - border-radius: 3px 22px 22px 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '[[[ return hass.user.is_admin ? "#95aee1" : "#91a0b4"; ]]]'
+                - type: custom:button-card
+                  template: lcars_assist
   - title: Garage Roku
     path: roku-garage
     subview: true
@@ -5563,169 +4955,80 @@ views:
               type: custom:layout-card
               layout_type: custom:grid-layout
               layout:
-                grid-template-columns: repeat(8, minmax(0, 1fr))
-                grid-gap: 5px
+                grid-template-columns: repeat(7, minmax(0, 1fr)) minmax(112px, 1.25fr)
+                grid-gap: 4px
                 margin: 0px
+                card_margin: 0px
                 mediaquery:
-                  '(max-width: 799px), (max-width: 900px) and (orientation: portrait)':
+                  '(max-width: 899px)':
                     grid-template-columns: repeat(4, minmax(0, 1fr))
               cards:
                 - type: custom:button-card
-                  template: remote_fit
-                  name: 01 // OPS
-                  show_icon: false
+                  template: titan_nav
+                  name: OPS
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/operations
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 22px 3px 3px 22px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#42e4f2'
+                      - border-radius: 23px 5px 5px 23px
                 - type: custom:button-card
-                  template: remote_fit
-                  name: 02 // ENV
-                  show_icon: false
+                  template: titan_nav
+                  name: ENV
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/environment
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#75d2ae'
                 - type: custom:button-card
-                  template: remote_fit
-                  name: 03 // SEC
-                  show_icon: false
-                  entity: alarm_control_panel.example_alarmo
+                  template: titan_nav
+                  name: SEC
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/security
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
-                  state:
-                    - value: triggered
-                      styles:
-                        card:
-                          - background: '#ff301c'
-                    - value: pending
-                      styles:
-                        card:
-                          - background: '#ffae42'
+                      - background: '#ff9176'
                 - type: custom:button-card
-                  template: remote_fit
-                  name: 04 // SYS
-                  show_icon: false
+                  template: titan_nav
+                  name: SYS
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/systems
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#eeb773'
                 - type: custom:button-card
-                  template: remote_fit
-                  name: 05 // MEDIA
-                  show_icon: false
+                  template: titan_current
+                  name: MEDIA
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/media
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#42e4f2'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#c0a1f7'
                 - type: custom:button-card
-                  template: remote_fit
-                  name: 06 // CAM
-                  show_icon: false
+                  template: titan_nav
+                  name: AUDIO
                   tap_action:
-                    action: none
-                  hold_action:
-                    action: none
+                    action: navigate
+                    navigation_path: /omega-ops/audio
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#202a3c'
-                      - border: '1px solid #394b68'
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#657691'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#7bceff'
                 - type: custom:button-card
-                  template: remote_fit
-                  name: 07 // MAP
-                  show_icon: false
-                  tap_action:
-                    action: none
-                  hold_action:
-                    action: none
-                  styles:
-                    card:
-                      - height: 36px
-                      - background: '#202a3c'
-                      - border: '1px solid #394b68'
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#657691'
-                      - font-size: 16px
-                      - font-weight: 900
-                - type: custom:button-card
-                  template: remote_fit
-                  name: '[[[ return hass.user.is_admin ? "08 // ENG" : "08 // LOCKED"; ]]]'
-                  show_icon: false
+                  template: titan_nav
+                  name: '[[[ return hass.user.is_admin ? "ENG" : "LOCKED"; ]]]'
                   tap_action:
                     action: '[[[ return hass.user.is_admin ? "navigate" : "none"; ]]]'
                     navigation_path: /omega-ops/engineering
                   styles:
                     card:
-                      - height: 36px
-                      - background: '[[[ return hass.user.is_admin ? "#829dcc" : "#626e85"; ]]]'
-                      - border: none
-                      - border-radius: 3px 22px 22px 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '[[[ return hass.user.is_admin ? "#95aee1" : "#91a0b4"; ]]]'
+                - type: custom:button-card
+                  template: lcars_assist
   - title: Engineering
     path: engineering
     subview: true
@@ -5756,7 +5059,7 @@ views:
           - detail_fit
         view_layout:
           grid-area: header
-        name: 08 // ENGINEERING & DIAGNOSTICS
+        name: 07 // ENGINEERING & DIAGNOSTICS
       - type: vertical-stack
         view_layout:
           grid-area: left
@@ -5775,7 +5078,7 @@ views:
                 card:
                   type: markdown
                   content: |-
-                    **LCARS TITAN  /  4.7** · Alarmo · DEMO
+                    **LCARS TITAN  /  5.0.6** · Alarmo · DEMO
 
                     Weather Underground · Pirate Weather
           - type: custom:button-card
@@ -5791,6 +5094,13 @@ views:
               panel:
                 card:
                   type: markdown
+                  card_mod:
+                    style:
+                      ha-markdown$: |
+                        table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+                        th, td { text-align: center; padding: 6px 1px; border: 1px solid #536988; overflow-wrap: anywhere; }
+                        th { background: #89a2ce; color: #061121; font-size: clamp(10px, 1vw, 14px); }
+                        td { background: #081322; color: #86ef84; font-weight: bold; font-size: 18px; }
                   content: >
                     {%- set laundry = [
                      'sensor.example_garage_samsung_washer_progress_percent',
@@ -6002,7 +5312,7 @@ views:
       - type: custom:button-card
         template: lcars_dock
         view_layout:
-          grid-area: footer
+          grid-area: auto / 1 / auto / -1
         custom_fields:
           links:
             do_not_eval: true
@@ -6010,169 +5320,80 @@ views:
               type: custom:layout-card
               layout_type: custom:grid-layout
               layout:
-                grid-template-columns: repeat(8, minmax(0, 1fr))
-                grid-gap: 5px
+                grid-template-columns: repeat(7, minmax(0, 1fr)) minmax(112px, 1.25fr)
+                grid-gap: 4px
                 margin: 0px
+                card_margin: 0px
                 mediaquery:
-                  '(max-width: 799px), (max-width: 900px) and (orientation: portrait)':
+                  '(max-width: 899px)':
                     grid-template-columns: repeat(4, minmax(0, 1fr))
               cards:
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 01 // OPS
-                  show_icon: false
+                  template: titan_nav
+                  name: OPS
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/operations
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 22px 3px 3px 22px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#42e4f2'
+                      - border-radius: 23px 5px 5px 23px
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 02 // ENV
-                  show_icon: false
+                  template: titan_nav
+                  name: ENV
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/environment
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#75d2ae'
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 03 // SEC
-                  show_icon: false
-                  entity: alarm_control_panel.example_alarmo
+                  template: titan_nav
+                  name: SEC
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/security
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
-                  state:
-                    - value: triggered
-                      styles:
-                        card:
-                          - background: '#ff301c'
-                    - value: pending
-                      styles:
-                        card:
-                          - background: '#ffae42'
+                      - background: '#ff9176'
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 04 // SYS
-                  show_icon: false
+                  template: titan_nav
+                  name: SYS
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/systems
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#eeb773'
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 05 // MEDIA
-                  show_icon: false
+                  template: titan_nav
+                  name: MEDIA
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/media
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#c0a1f7'
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 06 // CAM
-                  show_icon: false
+                  template: titan_nav
+                  name: AUDIO
                   tap_action:
-                    action: none
-                  hold_action:
-                    action: none
+                    action: navigate
+                    navigation_path: /omega-ops/audio
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#202a3c'
-                      - border: '1px solid #394b68'
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#657691'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#7bceff'
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 07 // MAP
-                  show_icon: false
-                  tap_action:
-                    action: none
-                  hold_action:
-                    action: none
-                  styles:
-                    card:
-                      - height: 36px
-                      - background: '#202a3c'
-                      - border: '1px solid #394b68'
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#657691'
-                      - font-size: 16px
-                      - font-weight: 900
-                - type: custom:button-card
-                  template: detail_fit
-                  name: '[[[ return hass.user.is_admin ? "08 // ENG" : "08 // LOCKED"; ]]]'
-                  show_icon: false
+                  template: titan_current
+                  name: '[[[ return hass.user.is_admin ? "ENG" : "LOCKED"; ]]]'
                   tap_action:
                     action: '[[[ return hass.user.is_admin ? "navigate" : "none"; ]]]'
                     navigation_path: /omega-ops/engineering
                   styles:
                     card:
-                      - height: 36px
-                      - background: '[[[ return hass.user.is_admin ? "#42e4f2" : "#626e85"; ]]]'
-                      - border: none
-                      - border-radius: 3px 22px 22px 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '[[[ return hass.user.is_admin ? "#95aee1" : "#91a0b4"; ]]]'
+                - type: custom:button-card
+                  template: lcars_assist
   - title: Audio Zones
     path: audio
     subview: true
@@ -6202,7 +5423,7 @@ views:
               action: navigate
               navigation_path: /omega-ops/media
           - type: custom:button-card
-            name: 05 // AUDIO ZONES
+            name: 06 // AUDIO ZONES
             template:
               - titan_section
               - detail_fit
@@ -6210,278 +5431,498 @@ views:
           grid-area: auto / 1 / auto / -1
       - type: vertical-stack
         cards:
-          - type: custom:button-card
-            name: LIVING ROOM
-            template:
-              - zone_meter
-              - detail_fit
+        - type: custom:button-card
+          name: LIVING ROOM
+          template:
+          - zone_meter
+          - detail_fit
+          entity: media_player.example_living_room_echo
+        - type: conditional
+          conditions:
+          - condition: state
             entity: media_player.example_living_room_echo
-          - type: custom:button-card
-            template:
+            state_not:
+            - unknown
+            - unavailable
+          card:
+            type: vertical-stack
+            cards:
+            - type: custom:button-card
+              template:
               - titan_panel
               - detail_fit
-            custom_fields:
-              panel:
-                card:
-                  type: media-control
-                  entity: media_player.example_living_room_echo
-          - type: custom:button-card
-            name: SAVE REQUEST  //  TAP SPOTIFY • HOLD AMAZON
-            template:
+              custom_fields:
+                panel:
+                  card:
+                    type: media-control
+                    entity: media_player.example_living_room_echo
+            - type: tile
+              entity: media_player.example_living_room_echo
+              name: Volume
+              icon: mdi:volume-high
+              hide_state: true
+              features_position: inline
+              features:
+              - type: media-player-volume-slider
+                show_mute_button: false
+              tap_action:
+                action: more-info
+              icon_tap_action:
+                action: more-info
+            - type: custom:button-card
+              name: SPOTIFY  //  TAP TO PLAY  •  HOLD TO SAVE
+              template:
               - music_request
               - detail_fit
+              entity: media_player.example_living_room_echo
+              styles:
+                name:
+                - font-size: 12px
+        - type: conditional
+          conditions:
+          - condition: state
             entity: media_player.example_living_room_echo
-            styles:
-              name:
-                - font-size: 12px
+            state:
+            - unknown
+            - unavailable
+          card:
+            type: custom:button-card
+            template:
+            - tv_key
+            - detail_fit
+            entity: media_player.example_living_room_echo
+            name: CHECK SPEAKER  /  TAP FOR DETAILS
+            tap_action:
+              action: more-info
       - type: vertical-stack
         cards:
-          - type: custom:button-card
-            name: KITCHEN
-            template:
-              - zone_meter
-              - detail_fit
+        - type: custom:button-card
+          name: KITCHEN
+          template:
+          - zone_meter
+          - detail_fit
+          entity: media_player.example_kitchen_echo
+        - type: conditional
+          conditions:
+          - condition: state
             entity: media_player.example_kitchen_echo
-          - type: custom:button-card
-            template:
+            state_not:
+            - unknown
+            - unavailable
+          card:
+            type: vertical-stack
+            cards:
+            - type: custom:button-card
+              template:
               - titan_panel
               - detail_fit
-            custom_fields:
-              panel:
-                card:
-                  type: media-control
-                  entity: media_player.example_kitchen_echo
-          - type: custom:button-card
-            name: SAVE REQUEST  //  TAP SPOTIFY • HOLD AMAZON
-            template:
+              custom_fields:
+                panel:
+                  card:
+                    type: media-control
+                    entity: media_player.example_kitchen_echo
+            - type: tile
+              entity: media_player.example_kitchen_echo
+              name: Volume
+              icon: mdi:volume-high
+              hide_state: true
+              features_position: inline
+              features:
+              - type: media-player-volume-slider
+                show_mute_button: false
+              tap_action:
+                action: more-info
+              icon_tap_action:
+                action: more-info
+            - type: custom:button-card
+              name: SPOTIFY  //  TAP TO PLAY  •  HOLD TO SAVE
+              template:
               - music_request
               - detail_fit
+              entity: media_player.example_kitchen_echo
+              styles:
+                name:
+                - font-size: 12px
+        - type: conditional
+          conditions:
+          - condition: state
             entity: media_player.example_kitchen_echo
-            styles:
-              name:
-                - font-size: 12px
+            state:
+            - unknown
+            - unavailable
+          card:
+            type: custom:button-card
+            template:
+            - tv_key
+            - detail_fit
+            entity: media_player.example_kitchen_echo
+            name: CHECK SPEAKER  /  TAP FOR DETAILS
+            tap_action:
+              action: more-info
       - type: vertical-stack
         cards:
-          - type: custom:button-card
-            name: MASTER BEDROOM
-            template:
-              - zone_meter
-              - detail_fit
+        - type: custom:button-card
+          name: MASTER BEDROOM
+          template:
+          - zone_meter
+          - detail_fit
+          entity: media_player.example_master_bedroom_echo
+        - type: conditional
+          conditions:
+          - condition: state
             entity: media_player.example_master_bedroom_echo
-          - type: custom:button-card
-            template:
+            state_not:
+            - unknown
+            - unavailable
+          card:
+            type: vertical-stack
+            cards:
+            - type: custom:button-card
+              template:
               - titan_panel
               - detail_fit
-            custom_fields:
-              panel:
-                card:
-                  type: media-control
-                  entity: media_player.example_master_bedroom_echo
-          - type: custom:button-card
-            name: SAVE REQUEST  //  TAP SPOTIFY • HOLD AMAZON
-            template:
+              custom_fields:
+                panel:
+                  card:
+                    type: media-control
+                    entity: media_player.example_master_bedroom_echo
+            - type: tile
+              entity: media_player.example_master_bedroom_echo
+              name: Volume
+              icon: mdi:volume-high
+              hide_state: true
+              features_position: inline
+              features:
+              - type: media-player-volume-slider
+                show_mute_button: false
+              tap_action:
+                action: more-info
+              icon_tap_action:
+                action: more-info
+            - type: custom:button-card
+              name: SPOTIFY  //  TAP TO PLAY  •  HOLD TO SAVE
+              template:
               - music_request
               - detail_fit
+              entity: media_player.example_master_bedroom_echo
+              styles:
+                name:
+                - font-size: 12px
+        - type: conditional
+          conditions:
+          - condition: state
             entity: media_player.example_master_bedroom_echo
-            styles:
-              name:
-                - font-size: 12px
+            state:
+            - unknown
+            - unavailable
+          card:
+            type: custom:button-card
+            template:
+            - tv_key
+            - detail_fit
+            entity: media_player.example_master_bedroom_echo
+            name: CHECK SPEAKER  /  TAP FOR DETAILS
+            tap_action:
+              action: more-info
       - type: vertical-stack
         cards:
-          - type: custom:button-card
-            name: GARAGE
-            template:
-              - zone_meter
-              - detail_fit
+        - type: custom:button-card
+          name: GARAGE
+          template:
+          - zone_meter
+          - detail_fit
+          entity: media_player.example_garage_echo
+        - type: conditional
+          conditions:
+          - condition: state
             entity: media_player.example_garage_echo
-          - type: custom:button-card
-            template:
+            state_not:
+            - unknown
+            - unavailable
+          card:
+            type: vertical-stack
+            cards:
+            - type: custom:button-card
+              template:
               - titan_panel
               - detail_fit
-            custom_fields:
-              panel:
-                card:
-                  type: media-control
-                  entity: media_player.example_garage_echo
-          - type: custom:button-card
-            name: SAVE REQUEST  //  TAP SPOTIFY • HOLD AMAZON
-            template:
+              custom_fields:
+                panel:
+                  card:
+                    type: media-control
+                    entity: media_player.example_garage_echo
+            - type: tile
+              entity: media_player.example_garage_echo
+              name: Volume
+              icon: mdi:volume-high
+              hide_state: true
+              features_position: inline
+              features:
+              - type: media-player-volume-slider
+                show_mute_button: false
+              tap_action:
+                action: more-info
+              icon_tap_action:
+                action: more-info
+            - type: custom:button-card
+              name: SPOTIFY  //  TAP TO PLAY  •  HOLD TO SAVE
+              template:
               - music_request
               - detail_fit
+              entity: media_player.example_garage_echo
+              styles:
+                name:
+                - font-size: 12px
+        - type: conditional
+          conditions:
+          - condition: state
             entity: media_player.example_garage_echo
-            styles:
-              name:
-                - font-size: 12px
+            state:
+            - unknown
+            - unavailable
+          card:
+            type: custom:button-card
+            template:
+            - tv_key
+            - detail_fit
+            entity: media_player.example_garage_echo
+            name: CHECK SPEAKER  /  TAP FOR DETAILS
+            tap_action:
+              action: more-info
       - type: vertical-stack
         cards:
-          - type: custom:button-card
-            name: SECOND BEDROOM
-            template:
-              - zone_meter
-              - detail_fit
+        - type: custom:button-card
+          name: GUEST BEDROOM
+          template:
+          - zone_meter
+          - detail_fit
+          entity: media_player.example_guest_bedroom_echo
+        - type: conditional
+          conditions:
+          - condition: state
             entity: media_player.example_guest_bedroom_echo
-          - type: custom:button-card
-            template:
+            state_not:
+            - unknown
+            - unavailable
+          card:
+            type: vertical-stack
+            cards:
+            - type: custom:button-card
+              template:
               - titan_panel
               - detail_fit
-            custom_fields:
-              panel:
-                card:
-                  type: media-control
-                  entity: media_player.example_guest_bedroom_echo
-          - type: custom:button-card
-            name: SAVE REQUEST  //  TAP SPOTIFY • HOLD AMAZON
-            template:
+              custom_fields:
+                panel:
+                  card:
+                    type: media-control
+                    entity: media_player.example_guest_bedroom_echo
+            - type: tile
+              entity: media_player.example_guest_bedroom_echo
+              name: Volume
+              icon: mdi:volume-high
+              hide_state: true
+              features_position: inline
+              features:
+              - type: media-player-volume-slider
+                show_mute_button: false
+              tap_action:
+                action: more-info
+              icon_tap_action:
+                action: more-info
+            - type: custom:button-card
+              name: SPOTIFY  //  TAP TO PLAY  •  HOLD TO SAVE
+              template:
               - music_request
               - detail_fit
-            entity: media_player.example_guest_bedroom_echo
-            styles:
-              name:
+              entity: media_player.example_guest_bedroom_echo
+              styles:
+                name:
                 - font-size: 12px
+        - type: conditional
+          conditions:
+          - condition: state
+            entity: media_player.example_guest_bedroom_echo
+            state:
+            - unknown
+            - unavailable
+          card:
+            type: custom:button-card
+            template:
+            - tv_key
+            - detail_fit
+            entity: media_player.example_guest_bedroom_echo
+            name: CHECK SPEAKER  /  TAP FOR DETAILS
+            tap_action:
+              action: more-info
       - type: vertical-stack
         cards:
-          - type: custom:button-card
-            name: EVERYWHERE
-            template:
-              - zone_meter
-              - detail_fit
+        - type: custom:button-card
+          name: EVERYWHERE
+          template:
+          - zone_meter
+          - detail_fit
+          entity: media_player.example_everywhere_2
+        - type: conditional
+          conditions:
+          - condition: state
             entity: media_player.example_everywhere_2
-          - type: custom:button-card
-            template:
+            state_not:
+            - unknown
+            - unavailable
+          card:
+            type: vertical-stack
+            cards:
+            - type: custom:button-card
+              template:
               - titan_panel
               - detail_fit
-            custom_fields:
-              panel:
-                card:
-                  type: media-control
-                  entity: media_player.example_everywhere_2
-          - type: custom:button-card
-            name: SAVE REQUEST  //  TAP SPOTIFY • HOLD AMAZON
-            template:
+              custom_fields:
+                panel:
+                  card:
+                    type: media-control
+                    entity: media_player.example_everywhere_2
+            - type: custom:button-card
+              name: SPOTIFY  //  TAP TO PLAY  •  HOLD TO SAVE
+              template:
               - music_request
               - detail_fit
-            entity: media_player.example_everywhere_2
-            styles:
-              name:
+              entity: media_player.example_everywhere_2
+              styles:
+                name:
                 - font-size: 12px
+        - type: conditional
+          conditions:
+          - condition: state
+            entity: media_player.example_everywhere_2
+            state:
+            - unknown
+            - unavailable
+          card:
+            type: custom:button-card
+            template:
+            - tv_key
+            - detail_fit
+            entity: media_player.example_everywhere_2
+            name: CHECK SPEAKER  /  TAP FOR DETAILS
+            tap_action:
+              action: more-info
       - type: vertical-stack
         cards:
-          - type: custom:button-card
-            name: COMMON AREAS // LIVING + KITCHEN
-            template:
-              - titan_section
-              - detail_fit
-          - type: conditional
-            conditions:
-              - condition: state
-                entity: media_player.example_common_areas
-                state:
-                  - 'off'
-                  - 'on'
-                  - idle
-                  - playing
-                  - paused
-                  - standby
-                  - buffering
-            card:
-              type: vertical-stack
-              cards:
-                - type: custom:button-card
-                  name: COMMON AREAS // LIVING + KITCHEN
-                  template:
-                    - zone_meter
-                    - detail_fit
-                  entity: media_player.example_common_areas
-                - type: custom:button-card
-                  template:
-                    - titan_panel
-                    - detail_fit
-                  custom_fields:
-                    panel:
-                      card:
-                        type: media-control
-                        entity: media_player.example_common_areas
-                - type: custom:button-card
-                  name: SAVE REQUEST  //  TAP SPOTIFY • HOLD AMAZON
-                  template:
-                    - music_request
-                    - detail_fit
-                  entity: media_player.example_common_areas
-                  styles:
-                    name:
-                      - font-size: 12px
-          - type: conditional
-            conditions:
-              - condition: state
-                entity: media_player.example_common_areas
-                state:
-                  - unknown
-                  - unavailable
-            card:
-              type: custom:button-card
-              name: OFFLINE
+        - type: custom:button-card
+          name: COMMON AREAS // LIVING + KITCHEN
+          template:
+          - zone_meter
+          - detail_fit
+          entity: media_player.example_common_areas
+        - type: conditional
+          conditions:
+          - condition: state
+            entity: media_player.example_common_areas
+            state_not:
+            - unknown
+            - unavailable
+          card:
+            type: vertical-stack
+            cards:
+            - type: custom:button-card
               template:
-                - tv_key
-                - detail_fit
+              - titan_panel
+              - detail_fit
+              custom_fields:
+                panel:
+                  card:
+                    type: media-control
+                    entity: media_player.example_common_areas
+            - type: custom:button-card
+              name: SPOTIFY  //  TAP TO PLAY  •  HOLD TO SAVE
+              template:
+              - music_request
+              - detail_fit
+              entity: media_player.example_common_areas
+              styles:
+                name:
+                - font-size: 12px
+        - type: conditional
+          conditions:
+          - condition: state
+            entity: media_player.example_common_areas
+            state:
+            - unknown
+            - unavailable
+          card:
+            type: custom:button-card
+            template:
+            - tv_key
+            - detail_fit
+            entity: media_player.example_common_areas
+            name: CHECK SPEAKER  /  TAP FOR DETAILS
+            tap_action:
+              action: more-info
       - type: vertical-stack
         cards:
-          - type: custom:button-card
-            name: BACK PORCH
-            template:
-              - titan_section
-              - detail_fit
-          - type: conditional
-            conditions:
-              - condition: state
-                entity: media_player.example_back_porch_echo
-                state:
-                  - 'off'
-                  - 'on'
-                  - idle
-                  - playing
-                  - paused
-                  - standby
-                  - buffering
-            card:
-              type: vertical-stack
-              cards:
-                - type: custom:button-card
-                  name: BACK PORCH
-                  template:
-                    - zone_meter
-                    - detail_fit
-                  entity: media_player.example_back_porch_echo
-                - type: custom:button-card
-                  template:
-                    - titan_panel
-                    - detail_fit
-                  custom_fields:
-                    panel:
-                      card:
-                        type: media-control
-                        entity: media_player.example_back_porch_echo
-                - type: custom:button-card
-                  name: SAVE REQUEST  //  TAP SPOTIFY • HOLD AMAZON
-                  template:
-                    - music_request
-                    - detail_fit
-                  entity: media_player.example_back_porch_echo
-                  styles:
-                    name:
-                      - font-size: 12px
-          - type: conditional
-            conditions:
-              - condition: state
-                entity: media_player.example_back_porch_echo
-                state:
-                  - unknown
-                  - unavailable
-            card:
-              type: custom:button-card
-              name: OFFLINE
+        - type: custom:button-card
+          name: BACK PORCH
+          template:
+          - zone_meter
+          - detail_fit
+          entity: media_player.example_back_porch_echo
+        - type: conditional
+          conditions:
+          - condition: state
+            entity: media_player.example_back_porch_echo
+            state_not:
+            - unknown
+            - unavailable
+          card:
+            type: vertical-stack
+            cards:
+            - type: custom:button-card
               template:
-                - tv_key
-                - detail_fit
+              - titan_panel
+              - detail_fit
+              custom_fields:
+                panel:
+                  card:
+                    type: media-control
+                    entity: media_player.example_back_porch_echo
+            - type: tile
+              entity: media_player.example_back_porch_echo
+              name: Volume
+              icon: mdi:volume-high
+              hide_state: true
+              features_position: inline
+              features:
+              - type: media-player-volume-slider
+                show_mute_button: false
+              tap_action:
+                action: more-info
+              icon_tap_action:
+                action: more-info
+            - type: custom:button-card
+              name: SPOTIFY  //  TAP TO PLAY  •  HOLD TO SAVE
+              template:
+              - music_request
+              - detail_fit
+              entity: media_player.example_back_porch_echo
+              styles:
+                name:
+                - font-size: 12px
+        - type: conditional
+          conditions:
+          - condition: state
+            entity: media_player.example_back_porch_echo
+            state:
+            - unknown
+            - unavailable
+          card:
+            type: custom:button-card
+            template:
+            - tv_key
+            - detail_fit
+            entity: media_player.example_back_porch_echo
+            name: CHECK SPEAKER  /  TAP FOR DETAILS
+            tap_action:
+              action: more-info
       - type: vertical-stack
         cards:
           - type: custom:button-card
@@ -6508,8 +5949,7 @@ views:
                     %}Awaiting speaker{% endif %}
 
 
-                    Requests save to Music Requests or HA notifications. Use the
-                    player controls for an existing session.
+                    Tap Spotify to play. Hold to save a request. Adjust group playback volume on individual speakers.
           - type: conditional
             conditions:
               - condition: numeric_state
@@ -6531,166 +5971,77 @@ views:
               type: custom:layout-card
               layout_type: custom:grid-layout
               layout:
-                grid-template-columns: repeat(8, minmax(0, 1fr))
-                grid-gap: 5px
+                grid-template-columns: repeat(7, minmax(0, 1fr)) minmax(112px, 1.25fr)
+                grid-gap: 4px
                 margin: 0px
+                card_margin: 0px
                 mediaquery:
-                  '(max-width: 799px), (max-width: 900px) and (orientation: portrait)':
+                  '(max-width: 899px)':
                     grid-template-columns: repeat(4, minmax(0, 1fr))
               cards:
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 01 // OPS
-                  show_icon: false
+                  template: titan_nav
+                  name: OPS
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/operations
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 22px 3px 3px 22px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#42e4f2'
+                      - border-radius: 23px 5px 5px 23px
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 02 // ENV
-                  show_icon: false
+                  template: titan_nav
+                  name: ENV
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/environment
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#75d2ae'
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 03 // SEC
-                  show_icon: false
-                  entity: alarm_control_panel.example_alarmo
+                  template: titan_nav
+                  name: SEC
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/security
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
-                  state:
-                    - value: triggered
-                      styles:
-                        card:
-                          - background: '#ff301c'
-                    - value: pending
-                      styles:
-                        card:
-                          - background: '#ffae42'
+                      - background: '#ff9176'
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 04 // SYS
-                  show_icon: false
+                  template: titan_nav
+                  name: SYS
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/systems
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#829dcc'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#eeb773'
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 05 // MEDIA
-                  show_icon: false
+                  template: titan_nav
+                  name: MEDIA
                   tap_action:
                     action: navigate
                     navigation_path: /omega-ops/media
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#42e4f2'
-                      - border: none
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#c0a1f7'
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 06 // CAM
-                  show_icon: false
+                  template: titan_current
+                  name: AUDIO
                   tap_action:
-                    action: none
-                  hold_action:
-                    action: none
+                    action: navigate
+                    navigation_path: /omega-ops/audio
                   styles:
                     card:
-                      - height: 36px
-                      - background: '#202a3c'
-                      - border: '1px solid #394b68'
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#657691'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '#7bceff'
                 - type: custom:button-card
-                  template: detail_fit
-                  name: 07 // MAP
-                  show_icon: false
-                  tap_action:
-                    action: none
-                  hold_action:
-                    action: none
-                  styles:
-                    card:
-                      - height: 36px
-                      - background: '#202a3c'
-                      - border: '1px solid #394b68'
-                      - border-radius: 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#657691'
-                      - font-size: 16px
-                      - font-weight: 900
-                - type: custom:button-card
-                  template: detail_fit
-                  name: '[[[ return hass.user.is_admin ? "08 // ENG" : "08 // LOCKED"; ]]]'
-                  show_icon: false
+                  template: titan_nav
+                  name: '[[[ return hass.user.is_admin ? "ENG" : "LOCKED"; ]]]'
                   tap_action:
                     action: '[[[ return hass.user.is_admin ? "navigate" : "none"; ]]]'
                     navigation_path: /omega-ops/engineering
                   styles:
                     card:
-                      - height: 36px
-                      - background: '[[[ return hass.user.is_admin ? "#829dcc" : "#626e85"; ]]]'
-                      - border: none
-                      - border-radius: 3px 22px 22px 3px
-                      - box-shadow: none
-                    name:
-                      - color: '#020710'
-                      - font-size: 16px
-                      - font-weight: 900
+                      - background: '[[[ return hass.user.is_admin ? "#95aee1" : "#91a0b4"; ]]]'
+                - type: custom:button-card
+                  template: lcars_assist
